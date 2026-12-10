@@ -1,4 +1,13 @@
 import type { Locale } from "@/lib/locale"
+import type { Product } from "@/lib/products"
+
+const RU_PRODUCT_NAMES: Record<string, string> = {
+  "humanin-10mg": "Хуманин (Humanin)",
+}
+
+const RU_PRODUCT_DOSAGES: Record<string, string> = {
+  "humanin-10mg": "10 мг",
+}
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
   "retatrutide-20mg":
@@ -11,6 +20,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Синергетическая комбинация BPC-157 (5 мг) и TB-500 (5 мг) для расширенной поддержки восстановления. Исследуется для ускорения восстановления после травм, регенерации тканей, снижения воспаления и локального/системного заживления.",
   "mots-c-10mg":
     "Митохондриальный пептид из 16 аминокислот, исследуемый для регуляции метаболизма, клеточной энергетики и устойчивости к нагрузкам. Изучается в контексте сжигания жира, чувствительности к инсулину и метаболической гибкости.",
+  "humanin-10mg":
+    "Хуманин — пептид митохондриального происхождения. В доклинических работах его изучают в клеточных моделях стресса и программируемой гибели клеток. Такие исследования не доказывают эффективность у людей. Только для лабораторных исследований. Не предназначен для применения у людей или животных.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -38,4 +49,28 @@ export function getLocalizedPeptideShortDescription(
 ): string {
   if (locale !== "ru") return shortDescription
   return RU_SHORT_DESCRIPTIONS[peptideId] ?? shortDescription
+}
+
+export function getLocalizedPeptideName(product: Pick<Product, "id" | "name">, locale: Locale): string {
+  if (locale !== "ru") return product.name
+  return RU_PRODUCT_NAMES[product.id] ?? product.name
+}
+
+export function getLocalizedPeptideDosage(
+  product: Pick<Product, "id" | "dosage">,
+  locale: Locale,
+): string {
+  if (locale !== "ru") return product.dosage
+  return RU_PRODUCT_DOSAGES[product.id] ?? product.dosage
+}
+
+export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosage">, locale: Locale): string {
+  if (product.id === "humanin-10mg") {
+    return locale === "ru"
+      ? "Флакон Хуманин (Humanin) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "Humanin 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  const name = getLocalizedPeptideName(product, locale)
+  const dosage = getLocalizedPeptideDosage(product, locale)
+  return locale === "ru" ? `${name}, ${dosage}` : `${name}, ${dosage}`
 }
