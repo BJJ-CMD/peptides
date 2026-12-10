@@ -35,18 +35,18 @@ export default async function ShippingPage() {
               </p>
               <p>
                 {isRu
-                  ? "Для доставки за пределы Баку, в том числе за рубеж, напишите нам в WhatsApp и укажите город и страну. Мы уточним, возможна ли доставка для выбранных позиций и сколько времени она займёт."
+                  ? "Для доставки за пределы Баку, в том числе за рубеж, напишите нам в WhatsApp и укажите город и страну. Подскажем, что можно доставить в ваш город и в какие сроки."
                   : "For delivery outside Baku, including international destinations, message us on WhatsApp with your city and country. We’ll confirm whether the items can be shipped there and the estimated delivery time."}
               </p>
             </div>
             <div className="mt-6 border-t border-gray-200 pt-5">
               <p className="text-sm leading-relaxed text-slate-600">
                 {isRu
-                  ? "При оптовом запросе укажите нужное количество."
+                  ? "Если речь об оптовом заказе, укажите количество."
                   : "For bulk inquiries, include the quantity you need."}
               </p>
               <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/contact">
-                {isRu ? "Связаться с нами по вопросу доставки" : "Contact us about shipping"}
+                {isRu ? "Уточнить условия доставки" : "Contact us about shipping"}
               </Link>
             </div>
           </div>
