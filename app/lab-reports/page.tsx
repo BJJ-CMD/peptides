@@ -29,13 +29,15 @@ export default async function LabReportsPage() {
 
           <div className="mt-10 rounded-2xl border border-gray-200/90 bg-white px-6 py-9 text-center shadow-[0_2px_12px_rgba(0,0,0,0.04)] sm:px-8 sm:py-10">
             <p className="text-[15px] leading-relaxed text-slate-600 sm:text-base sm:leading-[1.75]">
-              {isRu ? "Для получения дополнительной информации о лабораторных отчетах свяжитесь с нами." : "For additional information regarding lab reports, please contact us."}
+              {isRu
+                ? "Чтобы запросить информацию о лабораторном отчёте, откройте страницу контактов и отправьте нам сообщение в WhatsApp. Укажите, какой отчёт вас интересует."
+                : "To request lab report information, open the Contact page and send us a WhatsApp message. Let us know which report you’re asking about."}
             </p>
             <Button
               asChild
-              className="mt-8 h-12 w-full max-w-xs rounded-xl bg-[#14B8A6] text-base font-medium text-white shadow-sm transition-colors hover:bg-[#0f9f91] sm:h-11"
+              className="mt-8 min-h-12 w-full max-w-sm whitespace-normal rounded-xl bg-[#14B8A6] text-base font-medium text-white shadow-sm transition-colors hover:bg-[#0f9f91]"
             >
-              <Link href="/contact">{isRu ? "Связаться с нами" : "Contact us"}</Link>
+              <Link href="/contact">{isRu ? "Связаться с нами по вопросу отчёта" : "Contact us about a lab report"}</Link>
             </Button>
           </div>
         </div>

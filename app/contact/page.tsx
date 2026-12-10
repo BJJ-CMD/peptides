@@ -22,7 +22,7 @@ export default async function ContactPage() {
   const channels = [
     {
       title: "WhatsApp",
-      description: isRu ? "Пишите или звоните в любое время" : "Text or call us anytime",
+      description: isRu ? "Основной канал связи" : "Main contact channel",
       placeholder: "+7 777 324 4837",
       buttonLabel: isRu ? "Связаться в WhatsApp" : "Contact on WhatsApp",
       href: "https://wa.me/77773244837",
@@ -55,10 +55,19 @@ export default async function ContactPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#14B8A6]">{isRu ? "Свяжитесь с нами" : "Get in touch"}</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{isRu ? "Контакты" : "Contact Us"}</h1>
           <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">
-            {isRu ? "Напишите нам в любое время — мы всегда готовы помочь." : "Reach out to us anytime — we're here to assist you."}
+            {isRu ? "По вопросам доставки и лабораторных отчётов напишите нам в WhatsApp." : "For shipping and lab report questions, message us on WhatsApp."}
           </p>
 
-          <div className="mt-12 flex flex-col gap-6 sm:mt-14 sm:gap-7">
+          <nav aria-label={isRu ? "Справочная информация" : "Support information"} className="mt-3 flex flex-wrap justify-center gap-x-4 text-sm">
+            <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/shipping">
+                {isRu ? "Информация о доставке" : "Shipping information"}
+              </Link>
+            <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/lab-reports">
+                {isRu ? "Как запросить лабораторный отчёт" : "How to request a lab report"}
+              </Link>
+          </nav>
+
+          <div className="mt-7 flex flex-col gap-6 sm:mt-9 sm:gap-7">
             {channels.map((channel) => {
               const Icon = channel.icon
               return (
