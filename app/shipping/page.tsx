@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
+import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
 import { SITE_URL } from "@/lib/site-url"
@@ -37,6 +38,16 @@ export default async function ShippingPage() {
                   ? "Сроки доставки могут корректироваться в зависимости от вашего региона и индивидуальных запросов. Если нужны особые условия, свяжитесь с нами — мы постараемся помочь."
                   : "Delivery timing may be adjusted based on your location or specific requests. If you need special arrangements, feel free to contact us and we will do our best to accommodate."}
               </p>
+            </div>
+            <div className="mt-6 border-t border-gray-200 pt-5">
+              <p className="text-sm leading-relaxed text-slate-600">
+                {isRu
+                  ? "Чтобы уточнить, доступна ли доставка и какие сроки возможны, укажите свой город и страну при обращении."
+                  : "To check whether delivery is available and what timing may apply, include your city and country when you contact us."}
+              </p>
+              <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/contact">
+                {isRu ? "Связаться с нами по вопросу доставки" : "Contact us about shipping"}
+              </Link>
             </div>
           </div>
         </div>
