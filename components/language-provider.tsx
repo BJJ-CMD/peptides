@@ -1,5 +1,7 @@
 "use client"
 
+import { usePathname } from "next/navigation"
+import { getRegionalLanguage } from "@/lib/regional-language"
 import { createContext, useContext, useEffect, useMemo, useState } from "react"
 import { DEFAULT_LOCALE, LOCALE_COOKIE_NAME, type Locale, normalizeLocale } from "@/lib/locale"
 
@@ -20,7 +22,8 @@ export function LanguageProvider({
   initialLocale: Locale
   children: React.ReactNode
 }) {
-  const [locale, setLocaleState] = useState<Locale>(normalizeLocale(initialLocale))
+  const pathname = usePathname()
+  const [preferredLocale, setLocaleState] = useState<Locale>(normalizeLocale(initialLocale))
   const normalizedInitialLocale = normalizeLocale(initialLocale)
 
   useEffect(() => {
@@ -29,9 +32,8 @@ export function LanguageProvider({
   }, [normalizedInitialLocale])
 
   useEffect(() => {
-    const saved = normalizeLocale(window.localStorage.getItem(LOCALE_COOKIE_NAME))
-    if (saved !== normalizedInitialLocale) setLocaleState(saved)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const saved = window.localStorage.getItem(LOCALE_COOKIE_NAME)
+    if (saved === "en" || saved === "ru") setLocaleState(saved)
   }, [normalizedInitialLocale])
 
   const setLocale = (next: Locale) => {
@@ -41,6 +43,8 @@ export function LanguageProvider({
     document.cookie = `${LOCALE_COOKIE_NAME}=${normalized}; path=/; max-age=31536000; samesite=lax`
   }
 
+  // A direct visit to a regional URL changes the UI language, not the saved preference.
+  const locale = (pathname && getRegionalLanguage(pathname)) || preferredLocale
   const value = useMemo(() => ({ locale, setLocale }), [locale])
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }

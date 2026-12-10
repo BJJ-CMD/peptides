@@ -3,7 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
-import { LOCALE_COOKIE_NAME, type Locale } from "@/lib/locale"
+import type { Locale } from "@/lib/locale"
+import { getRegionalLanguagePath } from "@/lib/regional-language"
 
 export function LanguageSwitcher() {
   const router = useRouter()
@@ -15,10 +16,14 @@ export function LanguageSwitcher() {
     if (next === locale) return
 
     const currentScrollY = window.scrollY
-    // Hard-set persistence first so the next page render always picks correct locale.
-    window.localStorage.setItem(LOCALE_COOKIE_NAME, next)
-    document.cookie = `${LOCALE_COOKIE_NAME}=${next}; path=/; max-age=31536000; samesite=lax`
+    const regionalTarget = pathname ? getRegionalLanguagePath(pathname, next) : undefined
     setLocale(next)
+    if (regionalTarget) {
+      // Navigate after persisting so destination and subsequent support pages use the selected language.
+      const { search, hash } = window.location
+      window.location.replace(`${regionalTarget}${search}${hash}`)
+      return
+    }
     document.documentElement.lang = next
 
     const query = searchParams.toString()
