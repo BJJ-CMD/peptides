@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import { Minus, Plus } from "lucide-react"
 import { AddToCartRequestButton } from "@/components/add-to-cart-request-button"
-import { useCurrency } from "@/components/currency-provider"
+import { DisplayPrice } from "@/components/display-currency"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import type { Product } from "@/lib/products"
@@ -29,7 +29,6 @@ const bacteriostaticWaterOptions = [
 
 export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   const { locale } = useLanguage()
-  const { formatPrice } = useCurrency()
   const isRetatrutide = product.id === "retatrutide-20mg"
   const isBacteriostaticWater = product.id === "bacteriostatic-water"
   const [selectedDosage, setSelectedDosage] = useState("20 mg")
@@ -97,7 +96,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
                       : "border-border bg-background text-foreground hover:border-primary/40"
                   }`}
                 >
-                  {option.dosage} - {formatPrice(option.price)}
+                  {option.dosage} - <DisplayPrice usd={option.price} />
                 </button>
               )
             })}
@@ -122,7 +121,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
                       : "border-border bg-background text-foreground hover:border-primary/40"
                   }`}
                 >
-                  {option.dosage} - {formatPrice(option.price)}
+                  {option.dosage} - <DisplayPrice usd={option.price} />
                 </button>
               )
             })}
@@ -138,7 +137,9 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         ))}
       </div>
 
-      <div className="mt-6 text-3xl font-bold text-foreground">{formatPrice(displayPrice, displayPriceAzn)}</div>
+      <div className="mt-6 text-3xl font-bold text-foreground">
+        <DisplayPrice usd={displayPrice} azn={displayPriceAzn} />
+      </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center rounded-lg border border-border">

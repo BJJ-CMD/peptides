@@ -5,6 +5,7 @@ const enLinks: SeoRegionalLandingContent["links"] = [
   { href: "/lab-reports", label: "Lab reports & COA information" },
   { href: "/faq", label: "Frequently asked questions" },
   { href: "/shipping", label: "Shipping information" },
+  { href: "/refunds", label: "Refund policy" },
   { href: "/contact", label: "Contact our team" },
 ]
 
@@ -13,6 +14,7 @@ const ruLinks: SeoRegionalLandingContent["links"] = [
   { href: "/lab-reports", label: "Лабораторные отчеты и COA" },
   { href: "/faq", label: "Часто задаваемые вопросы" },
   { href: "/shipping", label: "Информация о доставке" },
+  { href: "/refunds", label: "Политика возврата" },
   { href: "/contact", label: "Связаться с нами" },
 ]
 
@@ -41,7 +43,7 @@ export const peptidesAzerbaijanContent: SeoRegionalLandingContent = {
     {
       title: "Ordering & Support for Researchers in Azerbaijan",
       paragraphs: [
-        "Browse the full catalog online, review shipping timelines for Azerbaijan, and reach our team through WhatsApp for availability questions or documentation requests.",
+        "For delivery within Azerbaijan outside Baku, message us on WhatsApp with your city to check whether delivery is available and get an estimated delivery time. See Shipping information for details.",
         "Whether you are coordinating from Baku or elsewhere in Azerbaijan, we aim to keep communication clear and documentation accessible throughout your inquiry.",
       ],
     },
@@ -79,7 +81,7 @@ export const peptidesBakuContent: SeoRegionalLandingContent = {
     {
       title: "Shipping & Contact from Baku",
       paragraphs: [
-        "Review shipping information for delivery expectations within Azerbaijan, then explore the product catalog or message us on WhatsApp for sourcing questions.",
+        "Delivery within Baku typically takes up to 24 hours. For destinations outside Baku, see Shipping information to check availability and estimated delivery times.",
         "From initial inquiry to documentation follow-up, we keep the process straightforward for research coordinators working in Baku.",
       ],
     },
@@ -117,14 +119,14 @@ export const peptidyAzerbaijanContent: SeoRegionalLandingContent = {
     {
       title: "Заказ и поддержка для исследователей в Азербайджане",
       paragraphs: [
-        "Изучите каталог онлайн, ознакомьтесь со сроками доставки по Азербайджану и напишите нам в WhatsApp по вопросам наличия или документации.",
+        "Если нужна доставка за пределы Баку по Азербайджану, напишите нам в WhatsApp и укажите город. Подскажем, возможна ли доставка и сколько времени она займёт. Подробнее см. в разделе «Информация о доставке».",
         "Независимо от того, координируете ли вы закупку из Баку или другого города, мы стремимся обеспечить понятную коммуникацию и доступ к нужным документам.",
       ],
     },
   ],
-  disclaimerTitle: "Только для исследовательского использования",
+  disclaimerTitle: "Только для исследований",
   disclaimer:
-    "Вся продукция предназначена исключительно для лабораторных и научных исследований. Не для использования человеком или животными. Не для бытового, косметического или пищевого применения. Покупатель несет ответственность за соблюдение применимых местных норм.",
+    "Вся продукция предназначена исключительно для лабораторных и научных исследований. Не предназначено для применения у людей или животных. Не для бытового, косметического или пищевого применения. Покупатель обязан соблюдать действующие местные требования.",
   linksTitle: "Полезные ссылки",
   links: ruLinks,
   ctaLabel: "Смотреть все продукты",
@@ -146,23 +148,23 @@ export const peptidyBakuContent: SeoRegionalLandingContent = {
       ],
     },
     {
-      title: "Проверка чистоты и аналитическая прозрачность",
+      title: "Проверка чистоты и документы",
       paragraphs: [
         "Позиции каталога описаны с целевыми показателями чистоты для исследовательского применения. Мы фокусируемся на проверяемых данных — доступности COA, документации по партии и единообразной подаче информации.",
         "Сведения о проверке чистоты предоставляются для обоснованных лабораторных решений, а не для потребления человеком или животными.",
       ],
     },
     {
-      title: "Доставка и связь из Баку",
+      title: "Доставка и контакты в Баку",
       paragraphs: [
-        "Ознакомьтесь с информацией о доставке по Азербайджану, затем изучите каталог или напишите нам в WhatsApp по вопросам поставки.",
+        "Доставка по Баку обычно занимает до 24 часов. Для других городов уточняйте возможность и сроки доставки. Подробнее см. в разделе «Информация о доставке».",
         "От первого запроса до уточнения документов мы стремимся сделать процесс понятным для координаторов исследований в Баку.",
       ],
     },
   ],
-  disclaimerTitle: "Только для исследовательского использования",
+  disclaimerTitle: "Только для исследований",
   disclaimer:
-    "Вся продукция предназначена исключительно для лабораторных и научных исследований. Не для использования человеком или животными. Не для бытового, косметического или пищевого применения. Покупатель несет ответственность за соблюдение применимых местных норм.",
+    "Вся продукция предназначена исключительно для лабораторных и научных исследований. Не предназначено для применения у людей или животных. Не для бытового, косметического или пищевого применения. Покупатель обязан соблюдать действующие местные требования.",
   linksTitle: "Полезные ссылки",
   links: ruLinks,
   ctaLabel: "Смотреть все продукты",

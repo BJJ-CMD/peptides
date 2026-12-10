@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { BundlesTeaserSection } from "@/components/sections/bundles-teaser-section"
 import { ComingSoonTeaserSection } from "@/components/sections/coming-soon-teaser-section"
@@ -46,6 +47,25 @@ export default function HomePage() {
         <BundlesTeaserSection />
         <ComingSoonTeaserSection />
         <FinalCTASection />
+        <nav aria-label="Regional pages / Региональные страницы" className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
+          <h2 className="text-lg font-semibold">Regional pages <span lang="ru" className="font-normal">/ Региональные страницы</span></h2>
+          <div className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <div lang="en">
+              <p className="text-sm text-slate-600">English</p>
+              <ul className="flex flex-wrap gap-x-4">
+                <li><Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/peptides-baku">Baku</Link></li>
+                <li><Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/peptides-azerbaijan">Azerbaijan</Link></li>
+              </ul>
+            </div>
+            <div lang="ru">
+              <p className="text-sm text-slate-600">Русский</p>
+              <ul className="flex flex-wrap gap-x-4">
+                <li><Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/ru/peptidy-baku">Баку</Link></li>
+                <li><Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/ru/peptidy-azerbaijan">Азербайджан</Link></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
       </main>
       <Footer />
     </div>

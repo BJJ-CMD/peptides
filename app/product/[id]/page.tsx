@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Footer } from "@/components/footer"
-import { FormattedProductPrice } from "@/components/formatted-product-price"
+import { DisplayPrice } from "@/components/display-currency"
 import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/product-image-placeholder"
 import { ProductPurchasePanel } from "@/components/product-purchase-panel"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
@@ -177,41 +177,38 @@ export default async function ProductPage({
                   const relatedName = getLocalizedPeptideName(relatedProduct, locale)
                   const relatedDosage = getLocalizedPeptideDosage(relatedProduct, locale)
                   return (
-                  <Link
-                    key={relatedProduct.id}
-                    href={`/product/${relatedProduct.id}`}
-                    className="group flex gap-4 rounded-xl border border-border/50 bg-background p-4 transition-all hover:border-primary/30"
-                  >
-                    <div className="flex h-24 w-20 shrink-0 items-stretch justify-stretch overflow-hidden rounded-lg bg-secondary/50">
-                      {productHasCatalogImage(relatedProduct.image) ? (
-                        <div className="relative flex h-full w-full items-center justify-center p-1">
-                          <Image
-                            src={relatedProduct.image}
-                            alt={relatedName}
-                            width={60}
-                            height={90}
-                            className="h-auto w-auto object-contain"
-                          />
-                        </div>
-                      ) : (
-                        <ProductImagePlaceholder variant="thumb" />
-                      )}
-                    </div>
-                    <div className="flex flex-col">
-                      <h3 className="font-semibold text-foreground group-hover:text-primary">
-                        {relatedName}
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {relatedDosage}
-                      </p>
-                      <p className="mt-auto font-bold text-foreground">
-                        <FormattedProductPrice
-                          usdAmount={relatedProduct.price}
-                          priceAzn={relatedProduct.priceAzn}
-                        />
-                      </p>
-                    </div>
-                  </Link>
+                    <Link
+                      key={relatedProduct.id}
+                      href={`/product/${relatedProduct.id}`}
+                      className="group flex gap-4 rounded-xl border border-border/50 bg-background p-4 transition-all hover:border-primary/30"
+                    >
+                      <div className="flex h-24 w-20 shrink-0 items-stretch justify-stretch overflow-hidden rounded-lg bg-secondary/50">
+                        {productHasCatalogImage(relatedProduct.image) ? (
+                          <div className="relative flex h-full w-full items-center justify-center p-1">
+                            <Image
+                              src={relatedProduct.image}
+                              alt={relatedName}
+                              width={60}
+                              height={90}
+                              className="h-auto w-auto object-contain"
+                            />
+                          </div>
+                        ) : (
+                          <ProductImagePlaceholder variant="thumb" />
+                        )}
+                      </div>
+                      <div className="flex flex-col">
+                        <h3 className="font-semibold text-foreground group-hover:text-primary">
+                          {relatedName}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {relatedDosage}
+                        </p>
+                        <p className="mt-auto font-bold text-foreground">
+                          <DisplayPrice usd={relatedProduct.price} azn={relatedProduct.priceAzn} />
+                        </p>
+                      </div>
+                    </Link>
                   )
                 })}
               </div>

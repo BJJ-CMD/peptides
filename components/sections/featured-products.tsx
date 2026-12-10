@@ -5,7 +5,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { useCurrency } from "@/components/currency-provider"
+import { DisplayPrice } from "@/components/display-currency"
 import { useLanguage } from "@/components/language-provider"
 import { FlaskConical } from "lucide-react"
 import {
@@ -116,7 +116,6 @@ const products = [
 
 export function FeaturedProductsSection() {
   const { locale } = useLanguage()
-  const { formatPrice } = useCurrency()
   const readMoreLabel = locale === "ru" ? "Подробнее" : "Read more"
   const highlightsLabel = locale === "ru" ? "Кратко" : "Highlights"
   const labTestedLabel = locale === "ru" ? "Для исследований" : "Research Use"
@@ -212,7 +211,10 @@ export function FeaturedProductsSection() {
                     href={`/product/${product.id}`}
                     className="text-2xl font-bold tabular-nums leading-none text-foreground transition-colors hover:text-[#14B8A6] sm:text-xl lg:text-2xl"
                   >
-                    {formatPrice(product.price, "priceAzn" in product ? product.priceAzn : undefined)}
+                    <DisplayPrice
+                      usd={product.price}
+                      azn={"priceAzn" in product ? product.priceAzn : undefined}
+                    />
                   </Link>
                   <Button
                     asChild

@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/product-image-placeholder"
-import { useCurrency } from "@/components/currency-provider"
+import { DisplayPrice } from "@/components/display-currency"
 import { productMatchesSearchQuery, suggestPeptidesForQuery } from "@/lib/peptide-search"
 import {
   getLocalizedPeptideDosage,
@@ -400,7 +400,6 @@ function MobileFiltersPanel({
 }
 
 function ShopProductCard({ product, locale }: { product: ShopPeptideListing; locale: "en" | "ru" }) {
-  const { formatPrice } = useCurrency()
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
   const t = locale === "ru" ? { researchOnly: "Только для исследований", view: "Открыть" } : { researchOnly: "Research only", view: "View" }
@@ -437,7 +436,7 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
         </h2>
         <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{dosage}</p>
         <p className="text-base font-bold tabular-nums text-slate-900 sm:text-lg">
-          {formatPrice(product.price, product.priceAzn)}
+          <DisplayPrice usd={product.price} azn={product.priceAzn} />
         </p>
         <Button
           asChild
