@@ -46,7 +46,7 @@ export function CurrencySelector() {
             <option value="AZN">AZN</option>
           </select>
         </label>
-        {currency === "AZN" && <span>{locale === "ru" ? "Пересчёт справочный. Базовые цены в USD." : "Approximate conversion. Base prices are in USD."}</span>}
+        {currency === "AZN" && <span>{locale === "ru" ? "Суммы в AZN округлены вверх до целого маната. Базовые цены в USD." : "AZN estimates are rounded up to whole manat. Base prices are in USD."}</span>}
       </div>
     </div>
   )
