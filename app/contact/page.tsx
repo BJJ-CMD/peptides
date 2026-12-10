@@ -24,7 +24,7 @@ export default async function ContactPage() {
       title: "WhatsApp",
       description: isRu ? "Основной канал связи" : "Main contact channel",
       placeholder: "+7 777 324 4837",
-      buttonLabel: isRu ? "Связаться в WhatsApp" : "Contact on WhatsApp",
+      buttonLabel: isRu ? "Написать в WhatsApp" : "Contact on WhatsApp",
       href: "https://wa.me/77773244837",
       icon: Phone,
       available: true,
