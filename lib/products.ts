@@ -416,6 +416,45 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["retatrutide-20mg", "tirzepatide", "tesamorelin-10mg"],
   },
+  "p21-10mg": {
+    id: "p21-10mg",
+    name: "P21",
+    dosage: "10 mg",
+    // USD list price. AZN display uses the shared estimate (59 × 1.7 → ≈101 AZN).
+    price: 59,
+    image: "/p21.jpg",
+    shortDescription:
+      "P21 is a research peptide based on a region of ciliary neurotrophic factor (CNTF). Preclinical studies have examined it in relation to neurogenesis, synaptic structure, and learning.",
+    benefits: ["Neurotrophic Signaling", "Neurogenesis Research", "Synapse Research"],
+    // No batch COA attached in-repo — do not claim a purity percentage here.
+    purity: "Documentation on request",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Neurogenesis",
+        description: "Studies examine the formation of new neurons in preclinical models.",
+      },
+      {
+        title: "Synaptic Structure",
+        description: "Experimental studies assess changes in the connections between neurons.",
+      },
+      {
+        title: "Learning and Memory",
+        description:
+          "Animal studies measure performance on tasks designed to assess learning and memory.",
+      },
+    ],
+    relatedProducts: ["nad-plus-10mg", "thymosin-alpha-10mg", "humanin-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",
