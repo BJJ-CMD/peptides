@@ -41,7 +41,7 @@ export const peptidesAzerbaijanContent: SeoRegionalLandingContent = {
     {
       title: "Ordering & Support for Researchers in Azerbaijan",
       paragraphs: [
-        "Browse the full catalog online, review shipping timelines for Azerbaijan, and reach our team through WhatsApp for availability questions or documentation requests.",
+        "For delivery within Azerbaijan outside Baku, message us on WhatsApp with your city to check whether delivery is available and get an estimated delivery time. See Shipping information for details.",
         "Whether you are coordinating from Baku or elsewhere in Azerbaijan, we aim to keep communication clear and documentation accessible throughout your inquiry.",
       ],
     },
@@ -79,7 +79,7 @@ export const peptidesBakuContent: SeoRegionalLandingContent = {
     {
       title: "Shipping & Contact from Baku",
       paragraphs: [
-        "Review shipping information for delivery expectations within Azerbaijan, then explore the product catalog or message us on WhatsApp for sourcing questions.",
+        "Delivery within Baku typically takes up to 24 hours. For destinations outside Baku, see Shipping information to check availability and estimated delivery times.",
         "From initial inquiry to documentation follow-up, we keep the process straightforward for research coordinators working in Baku.",
       ],
     },
@@ -117,7 +117,7 @@ export const peptidyAzerbaijanContent: SeoRegionalLandingContent = {
     {
       title: "Заказ и поддержка для исследователей в Азербайджане",
       paragraphs: [
-        "Изучите каталог онлайн, ознакомьтесь со сроками доставки по Азербайджану и напишите нам в WhatsApp по вопросам наличия или документации.",
+        "Если нужна доставка за пределы Баку по Азербайджану, напишите нам в WhatsApp и укажите город. Подскажем, возможна ли доставка и сколько времени она займёт. Подробнее см. в разделе «Информация о доставке».",
         "Независимо от того, координируете ли вы закупку из Баку или другого города, мы стремимся обеспечить понятную коммуникацию и доступ к нужным документам.",
       ],
     },
@@ -155,7 +155,7 @@ export const peptidyBakuContent: SeoRegionalLandingContent = {
     {
       title: "Доставка и контакты в Баку",
       paragraphs: [
-        "Ознакомьтесь с информацией о доставке по Азербайджану, затем изучите каталог или напишите нам в WhatsApp по вопросам поставки.",
+        "Доставка по Баку обычно занимает до 24 часов. Для других городов уточняйте возможность и сроки доставки. Подробнее см. в разделе «Информация о доставке».",
         "От первого запроса до уточнения документов мы стремимся сделать процесс понятным для координаторов исследований в Баку.",
       ],
     },
