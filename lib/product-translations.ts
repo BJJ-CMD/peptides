@@ -3,10 +3,12 @@ import type { Product } from "@/lib/products"
 
 const RU_PRODUCT_NAMES: Record<string, string> = {
   "humanin-10mg": "Хуманин (Humanin)",
+  "vip-10mg": "VIP (вазоактивный интестинальный пептид)",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "humanin-10mg": "10 мг",
+  "vip-10mg": "10 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -22,6 +24,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Митохондриальный пептид из 16 аминокислот, исследуемый для регуляции метаболизма, клеточной энергетики и устойчивости к нагрузкам. Изучается в контексте сжигания жира, чувствительности к инсулину и метаболической гибкости.",
   "humanin-10mg":
     "Хуманин — пептид митохондриального происхождения. В доклинических работах его изучают в клеточных моделях стресса и программируемой гибели клеток. Такие исследования не доказывают эффективность у людей. Только для лабораторных исследований. Не предназначен для применения у людей или животных.",
+  "vip-10mg":
+    "Вазоактивный интестинальный пептид (VIP) — нейропептид из 28 аминокислот, который встречается в центральной и периферической нервной системе. Исследователи изучают, как VIP передаёт сигналы через рецепторы VPAC и как эти сигналы влияют на иммунные клетки и гладкую мускулатуру сосудов.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -70,7 +74,58 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
       ? "Флакон Хуманин (Humanin) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "Humanin 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
+  if (product.id === "vip-10mg") {
+    return locale === "ru"
+      ? "Флакон VIP (вазоактивный интестинальный пептид) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "VIP 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
   return locale === "ru" ? `${name}, ${dosage}` : `${name}, ${dosage}`
+}
+
+export function getLocalizedDetailedBenefits(
+  product: Pick<Product, "id" | "detailedBenefits">,
+  locale: Locale,
+): Product["detailedBenefits"] {
+  if (locale !== "ru") return product.detailedBenefits
+  if (product.id === "humanin-10mg") {
+    return [
+      {
+        title: "Митохондриальная сигнализация",
+        description:
+          "Хуманин изучают как пептид митохондриального происхождения в моделях клеточного ответа на стресс.",
+      },
+      {
+        title: "Исследования окислительного стресса",
+        description:
+          "В клеточных моделях исследуют связь хуманина с реакцией клеток на окислительный стресс.",
+      },
+      {
+        title: "Механизмы выживания клеток",
+        description:
+          "В доклинических работах изучают пути, связанные с программируемой гибелью клеток. Это не доказывает эффективность у людей.",
+      },
+    ]
+  }
+  if (product.id === "vip-10mg") {
+    return [
+      {
+        title: "Рецепторная сигнализация",
+        description:
+          "Изучают, как VIP активирует рецепторы VPAC1 и VPAC2 и запускает передачу сигнала внутри клетки.",
+      },
+      {
+        title: "Сигнализация в иммунных клетках",
+        description:
+          "Исследуют влияние VIP на передачу сигналов в иммунных клетках и выделение медиаторов воспаления.",
+      },
+      {
+        title: "Физиология сосудов",
+        description:
+          "В лабораторных исследованиях изучают влияние VIP на расслабление гладкой мускулатуры сосудов.",
+      },
+    ]
+  }
+  return product.detailedBenefits
 }

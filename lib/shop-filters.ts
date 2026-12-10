@@ -30,6 +30,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "mots-c-10mg": ["anti-aging", "performance"],
   // Keep Humanin out of anti-aging filter labels; research listing only.
   "humanin-10mg": ["general-health"],
+  "vip-10mg": ["general-health", "cognitive"],
   "glow-10mg": ["anti-aging", "general-health"],
   "epithalon-10mg": ["anti-aging", "general-health"],
   "tesamorelin-10mg": ["anti-aging", "muscle"],

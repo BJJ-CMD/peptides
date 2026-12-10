@@ -9,8 +9,11 @@ import { ProductPurchasePanel } from "@/components/product-purchase-panel"
 import { DisplayPrice } from "@/components/display-currency"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
 import { getAllProducts, getProduct, getRelatedProducts } from "@/lib/products"
-import { getProductImageAlt } from "@/lib/product-translations"
+import { getLocalizedDetailedBenefits, getProductImageAlt } from "@/lib/product-translations"
 import { SITE_URL } from "@/lib/site-url"
+
+/** Catalog entries kept noindex/out of sitemap until public release is approved. */
+const PREVIEW_CATALOG_PRODUCT_IDS = new Set(["humanin-10mg", "vip-10mg"])
 
 export function generateStaticParams() {
   return getAllProducts().map((product) => ({ id: product.id }))
@@ -53,21 +56,27 @@ export async function generateMetadata({
     }
   }
 
-  const isHumaninPreview = product.id === "humanin-10mg"
-  const title = isHumaninPreview
-    ? "Humanin 10 mg | Pure Amino Peptides"
-    : `${product.name} | Pure Amino Peptides`
-  const description = isHumaninPreview
-    ? "Humanin 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
-    : `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
+  const isPreviewListing = PREVIEW_CATALOG_PRODUCT_IDS.has(product.id)
+  const title =
+    product.id === "humanin-10mg"
+      ? "Humanin 10 mg | Pure Amino Peptides"
+      : product.id === "vip-10mg"
+        ? "VIP 10 mg | Pure Amino Peptides"
+        : `${product.name} | Pure Amino Peptides`
+  const description =
+    product.id === "humanin-10mg"
+      ? "Humanin 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
+      : product.id === "vip-10mg"
+        ? "VIP 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
+        : `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
   const canonical = `${SITE_URL}/product/${product.id}`
   const ogImage = product.image?.trim() ? product.image : "/og-image.png"
 
   return {
     title,
     description,
-    // Keep Humanin noindex until catalog release is approved for public indexing.
-    robots: isHumaninPreview ? { index: false, follow: false } : { index: true, follow: true },
+    // Keep preview catalog entries noindex until public indexing is approved.
+    robots: isPreviewListing ? { index: false, follow: false } : { index: true, follow: true },
     alternates: {
       canonical,
     },
@@ -77,8 +86,8 @@ export async function generateMetadata({
       images: [
         {
           url: ogImage,
-          width: isHumaninPreview ? 1024 : 1200,
-          height: isHumaninPreview ? 1024 : 630,
+          width: isPreviewListing ? 1024 : 1200,
+          height: isPreviewListing ? 1024 : 630,
         },
       ],
       url: canonical,
@@ -119,26 +128,7 @@ export default async function ProductPage({
 
   const related = getRelatedProducts(product.relatedProducts)
   const imageAlt = getProductImageAlt(product, locale)
-  const detailedBenefits =
-    locale === "ru" && product.id === "humanin-10mg"
-      ? [
-          {
-            title: "Митохондриальная сигнализация",
-            description:
-              "Хуманин изучают как пептид митохондриального происхождения в моделях клеточного ответа на стресс.",
-          },
-          {
-            title: "Исследования окислительного стресса",
-            description:
-              "В клеточных моделях исследуют связь хуманина с реакцией клеток на окислительный стресс.",
-          },
-          {
-            title: "Механизмы выживания клеток",
-            description:
-              "В доклинических работах изучают пути, связанные с программируемой гибелью клеток. Это не доказывает эффективность у людей.",
-          },
-        ]
-      : product.detailedBenefits
+  const detailedBenefits = getLocalizedDetailedBenefits(product, locale)
 
   return (
     <div className="flex min-h-screen flex-col">
