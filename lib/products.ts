@@ -300,6 +300,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["mots-c-10mg", "ss-31-10mg", "nad-plus-10mg"],
   },
+  "vip-10mg": {
+    id: "vip-10mg",
+    name: "VIP",
+    dosage: "10 mg",
+    // USD list price. AZN display uses the shared estimate (118 × 1.7 → ≈201 AZN).
+    price: 118,
+    image: "/vip.jpg",
+    shortDescription:
+      "Vasoactive intestinal peptide (VIP) is a 28-amino-acid neuropeptide found in the central and peripheral nervous systems. Researchers study how VIP signals through VPAC receptors and how that signaling influences immune cells and vascular smooth muscle.",
+    benefits: ["VPAC Receptor Signaling", "Immune Cell Research", "Vascular Physiology"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory research use only. Not for human or veterinary use.",
+    },
+    detailedBenefits: [
+      {
+        title: "Receptor Signaling",
+        description:
+          "Studies examine how VIP activates VPAC1 and VPAC2 receptors and triggers signaling inside cells.",
+      },
+      {
+        title: "Immune Cell Signaling",
+        description:
+          "Researchers study how VIP affects signaling in immune cells and the release of inflammatory mediators.",
+      },
+      {
+        title: "Vascular Physiology",
+        description:
+          "Laboratory research examines how VIP influences the relaxation of vascular smooth muscle.",
+      },
+    ],
+    relatedProducts: ["thymosin-alpha-10mg", "mots-c-10mg", "humanin-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",

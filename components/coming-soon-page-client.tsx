@@ -67,6 +67,7 @@ const inStockInMainShop = new Set([
   "wolverine",
   "motsc",
   "humanin",
+  "vip",
   "glow",
   "epitalon",
   "epithalon",

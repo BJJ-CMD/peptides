@@ -33,6 +33,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования окислительного стресса",
     "Механизмы выживания клеток",
   ],
+  "vip-10mg": [
+    "Сигнальные пути рецепторов VPAC",
+    "Исследования иммунных клеток",
+    "Физиология сосудов",
+  ],
 }
 
 export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
