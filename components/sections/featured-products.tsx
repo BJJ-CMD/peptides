@@ -127,11 +127,11 @@ export function FeaturedProductsSection() {
               key={product.id}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-background transition-all hover:border-primary/30 hover:shadow-lg lg:overflow-visible lg:shadow-sm lg:hover:shadow-xl"
             >
-              {/* Lab Tested Badge */}
+              {/* Research use badge */}
               <div className="absolute right-3 top-3 z-[25]">
                 <Badge variant="secondary" className="gap-1 bg-background/90 backdrop-blur-sm">
                   <FlaskConical className="h-3 w-3" />
-                  Lab Tested
+                  {locale === "ru" ? "Для исследований" : "Research Use"}
                 </Badge>
               </div>
 
