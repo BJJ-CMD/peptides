@@ -14,7 +14,8 @@ export const DISPLAY_CURRENCY_COOKIE = "display_currency"
 
 // Reference rate: Central Bank of Azerbaijan, https://www.cbar.az/currency/rates?language=en
 // Display estimate only. Do not use this rate in order, payment, or structured data.
-export const AZN_PER_USD = 1.7
+const AZN_TENTHS_PER_USD = 17
+export const AZN_PER_USD = AZN_TENTHS_PER_USD / 10
 
 export function resolveDisplayCurrency(country: string | null, preference?: string): DisplayCurrency {
   if (preference === "AZN" || preference === "USD") return preference
@@ -22,12 +23,14 @@ export function resolveDisplayCurrency(country: string | null, preference?: stri
 }
 
 export function formatEstimatedAzn(usd: number, locale: "en" | "ru"): string {
-  // Convert the integer USD cents to an integer AZN minor amount (round half up).
+  // Work in USD cents and tenths of AZN to preserve exact whole-manat boundaries.
   const usdCents = Math.round(usd * 100)
-  const aznAmount = Math.round(usdCents * AZN_PER_USD) / 100
+  const aznAmount = Math.ceil((usdCents * AZN_TENTHS_PER_USD) / 1000)
   return new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", {
     style: "currency",
     currency: "AZN",
     currencyDisplay: "code",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   }).format(aznAmount)
 }
