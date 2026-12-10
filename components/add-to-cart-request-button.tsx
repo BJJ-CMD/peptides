@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { cn } from "@/lib/utils"
 
-type Props = Omit<ComponentProps<typeof Button>, "onClick" | "type"> & {
+type Props = Omit<ComponentProps<typeof Button>, "onClick" | "type" | "asChild"> & {
   productLabel: string
 }
 
@@ -26,15 +26,15 @@ export function AddToCartRequestButton({ productLabel, className, children = "Se
 
   return (
     <div className="flex flex-col gap-1.5">
+      {/* Use a real link — window.open is often blocked by desktop popup blockers. */}
       <Button
-        type="button"
+        asChild
         className={cn("h-14 rounded-xl bg-[#14B8A6] text-lg font-semibold text-white shadow-md hover:bg-[#0f9f91]", className)}
         {...rest}
-        onClick={() => {
-          window.open(href, "_blank", "noopener,noreferrer")
-        }}
       >
-        {children}
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
       </Button>
       <p className="text-center text-xs leading-snug text-slate-500">
         {helperText}
