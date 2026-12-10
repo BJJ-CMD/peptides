@@ -60,6 +60,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования нейрогенеза",
     "Исследования синапсов",
   ],
+  "cjc-1295-ipamorelin": [
+    "Исследования аналога GHRH",
+    "Исследования секретагога GH",
+    "Эндокринная сигнализация",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

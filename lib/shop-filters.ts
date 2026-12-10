@@ -21,27 +21,41 @@ export const SHOP_FILTER_OPTIONS: { id: ShopFilterId; label: string }[] = [
 
 /**
  * Maps each catalog product to one or more shop categories for filtering.
+ * Tags follow primary research themes (not therapeutic claims).
  */
 const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
+  // Incretin / metabolic
   "retatrutide-20mg": ["weight-loss", "anti-aging"],
   tirzepatide: ["weight-loss", "anti-aging"],
-  "bpc-157-10mg": ["performance", "general-health"],
+  "hgh-frag-176-191-5mg": ["weight-loss", "anti-aging"],
+  "tesamorelin-10mg": ["weight-loss", "anti-aging", "muscle"],
+
+  // Tissue repair / recovery
+  "bpc-157-10mg": ["performance", "muscle", "general-health"],
   "tb-500-10mg": ["performance", "muscle"],
-  "wolverine-10mg": ["performance", "general-health"],
-  "mots-c-10mg": ["anti-aging", "performance"],
-  // Keep Humanin out of anti-aging filter labels; research listing only.
-  "humanin-10mg": ["general-health"],
-  "vip-10mg": ["general-health", "cognitive"],
-  "hgh-frag-176-191-5mg": ["weight-loss"],
-  "p21-10mg": ["cognitive", "general-health"],
-  "glow-10mg": ["anti-aging", "general-health"],
-  "epithalon-10mg": ["anti-aging", "general-health"],
-  "tesamorelin-10mg": ["anti-aging", "muscle"],
+  "wolverine-10mg": ["performance", "muscle"],
+
+  // Mitochondrial / longevity
+  "mots-c-10mg": ["anti-aging", "performance", "weight-loss"],
+  "humanin-10mg": ["anti-aging", "general-health"],
   "ss-31-10mg": ["anti-aging", "performance"],
-  "thymosin-alpha-10mg": ["performance", "cognitive", "general-health"],
   "nad-plus-10mg": ["anti-aging", "cognitive", "performance"],
+  "epithalon-10mg": ["anti-aging", "general-health"],
+
+  // Skin / cosmetic research
+  "glow-10mg": ["anti-aging", "general-health"],
+  "ghk-cu-10mg": ["anti-aging", "general-health", "performance"],
+
+  // Immune / neuropeptide / cognitive
+  "vip-10mg": ["general-health"],
+  "p21-10mg": ["cognitive"],
+  "thymosin-alpha-10mg": ["general-health", "performance"],
+
+  // GH-axis research
+  "cjc-1295-ipamorelin": ["muscle", "anti-aging", "performance"],
+
+  // Other
   "melanotan-2-10mg": ["general-health"],
-  "ghk-cu-10mg": ["anti-aging", "general-health"],
   "bacteriostatic-water": ["general-health"],
 }
 
@@ -61,10 +75,10 @@ export function getShopPeptideListings(): ShopPeptideListing[] {
 const CATEGORY_SLUG_TO_FILTER: Record<string, ShopFilterId> = {
   "fat-loss": "weight-loss",
   "weight-loss": "weight-loss",
-  "recovery": "performance",
-  "longevity": "anti-aging",
+  recovery: "performance",
+  longevity: "anti-aging",
   "anti-aging": "anti-aging",
-  "performance": "performance",
+  performance: "performance",
   muscle: "muscle",
   cognitive: "cognitive",
   "general-health": "general-health",
