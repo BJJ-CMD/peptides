@@ -45,9 +45,14 @@ export default async function ShippingPage() {
                   ? "Если речь об оптовом заказе, укажите количество."
                   : "For bulk inquiries, include the quantity you need."}
               </p>
-              <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/contact">
-                {isRu ? "Уточнить условия доставки" : "Contact us about shipping"}
-              </Link>
+              <nav aria-label={isRu ? "Справочная информация" : "Support information"} className="flex flex-wrap justify-center gap-x-4">
+                <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/contact">
+                  {isRu ? "Уточнить условия доставки" : "Contact us about shipping"}
+                </Link>
+                <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/refunds">
+                  {isRu ? "Политика возврата" : "Refund policy"}
+                </Link>
+              </nav>
             </div>
           </div>
         </div>
