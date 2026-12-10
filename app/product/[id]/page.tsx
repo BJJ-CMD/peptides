@@ -9,6 +9,7 @@ import { ProductPurchasePanel } from "@/components/product-purchase-panel"
 import { DisplayPrice } from "@/components/display-currency"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
 import { getAllProducts, getProduct, getRelatedProducts } from "@/lib/products"
+import { getProductImageAlt } from "@/lib/product-translations"
 import { SITE_URL } from "@/lib/site-url"
 
 export function generateStaticParams() {
@@ -52,34 +53,42 @@ export async function generateMetadata({
     }
   }
 
-  const title = `${product.name} | Pure Amino Peptides`
-  const description = `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
+  const isHumaninPreview = product.id === "humanin-10mg"
+  const title = isHumaninPreview
+    ? "Humanin 10 mg | Pure Amino Peptides"
+    : `${product.name} | Pure Amino Peptides`
+  const description = isHumaninPreview
+    ? "Humanin 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
+    : `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
+  const canonical = `${SITE_URL}/product/${product.id}`
+  const ogImage = product.image?.trim() ? product.image : "/og-image.png"
 
   return {
     title,
     description,
-    robots: { index: true, follow: true },
+    // Keep Humanin noindex until catalog release is approved for public indexing.
+    robots: isHumaninPreview ? { index: false, follow: false } : { index: true, follow: true },
     alternates: {
-      canonical: `${SITE_URL}/product/${product.id}`,
+      canonical,
     },
     openGraph: {
       title,
       description,
       images: [
         {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
+          url: ogImage,
+          width: isHumaninPreview ? 1024 : 1200,
+          height: isHumaninPreview ? 1024 : 630,
         },
       ],
-      url: `${SITE_URL}/product/${product.id}`,
+      url: canonical,
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Pure Amino Peptides",
-      description: "High-purity laboratory-grade peptides.",
-      images: ["/og-image.png"],
+      title,
+      description,
+      images: [ogImage],
     },
   }
 }
@@ -109,20 +118,39 @@ export default async function ProductPage({
   }
 
   const related = getRelatedProducts(product.relatedProducts)
+  const imageAlt = getProductImageAlt(product, locale)
+  const detailedBenefits =
+    locale === "ru" && product.id === "humanin-10mg"
+      ? [
+          {
+            title: "Митохондриальная сигнализация",
+            description:
+              "Хуманин изучают как пептид митохондриального происхождения в моделях клеточного ответа на стресс.",
+          },
+          {
+            title: "Исследования окислительного стресса",
+            description:
+              "В клеточных моделях исследуют связь хуманина с реакцией клеток на окислительный стресс.",
+          },
+          {
+            title: "Механизмы выживания клеток",
+            description:
+              "В доклинических работах изучают пути, связанные с программируемой гибелью клеток. Это не доказывает эффективность у людей.",
+          },
+        ]
+      : product.detailedBenefits
 
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-1">
-        {/* Product Hero */}
         <section className="bg-background py-8 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-              {/* Product Image */}
               <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-secondary/30 p-4 sm:p-8 lg:p-12">
                 {productHasCatalogImage(product.image) ? (
                   <Image
                     src={product.image}
-                    alt={product.name}
+                    alt={imageAlt}
                     width={300}
                     height={450}
                     className="h-auto max-h-[400px] w-auto object-contain"
@@ -135,22 +163,20 @@ export default async function ProductPage({
                 )}
               </div>
 
-              {/* Product Info */}
               <ProductPurchasePanel product={product} />
             </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
         <section className="bg-background py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-foreground">
               {t.researchBenefits}
             </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {product.detailedBenefits.map((benefit, index) => (
+            <div className={`mt-6 grid gap-4 sm:grid-cols-2 ${detailedBenefits.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+              {detailedBenefits.map((benefit) => (
                 <div
-                  key={index}
+                  key={benefit.title}
                   className="rounded-xl border border-border/50 bg-secondary/30 p-6"
                 >
                   <h3 className="font-semibold text-foreground">{benefit.title}</h3>

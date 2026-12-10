@@ -12,7 +12,12 @@ import { Label } from "@/components/ui/label"
 import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/product-image-placeholder"
 import { DisplayPrice } from "@/components/display-currency"
 import { productMatchesSearchQuery, suggestPeptidesForQuery } from "@/lib/peptide-search"
-import { getLocalizedPeptideShortDescription } from "@/lib/product-translations"
+import {
+  getLocalizedPeptideDosage,
+  getLocalizedPeptideName,
+  getLocalizedPeptideShortDescription,
+  getProductImageAlt,
+} from "@/lib/product-translations"
 import type { ShopFilterId, ShopPeptideListing } from "@/lib/shop-filters"
 import { SHOP_FILTER_OPTIONS, shopFiltersFromCategoryParam } from "@/lib/shop-filters"
 import { cn } from "@/lib/utils"
@@ -396,6 +401,9 @@ function MobileFiltersPanel({
 }
 
 function ShopProductCard({ product, locale }: { product: ShopPeptideListing; locale: "en" | "ru" }) {
+  const name = getLocalizedPeptideName(product, locale)
+  const dosage = getLocalizedPeptideDosage(product, locale)
+  const imageAlt = getProductImageAlt(product, locale)
   const t = locale === "ru" ? { researchOnly: "Только для исследований", view: "Открыть" } : { researchOnly: "Research only", view: "View" }
   return (
     <article
@@ -408,7 +416,7 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
         {productHasCatalogImage(product.image) ? (
           <Image
             src={product.image}
-            alt={product.name}
+            alt={imageAlt}
             fill
             className="object-contain p-3 transition-transform duration-200 group-hover:scale-[1.02] sm:p-4"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -425,10 +433,10 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-3.5">
         <h2 className="line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-tight text-slate-900 sm:min-h-0 sm:text-sm">
           <Link href={`/product/${product.id}`} className="hover:text-[#14B8A6]">
-            {product.name}
+            {name}
           </Link>
         </h2>
-        <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{product.dosage}</p>
+        <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{dosage}</p>
         <p className="text-base font-bold tabular-nums text-slate-900 sm:text-lg"><DisplayPrice usd={product.price} /></p>
         <Button
           asChild

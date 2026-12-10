@@ -27,6 +27,14 @@ const products = [
     benefits: ["Mitochondrial Support", "Metabolic Health", "Endurance"],
   },
   {
+    id: "humanin-10mg",
+    name: "Humanin",
+    dosage: "10 mg",
+    price: 59,
+    image: "/humanin.jpg",
+    benefits: ["Mitochondrial Signaling", "Oxidative Stress Research", "Cell Survival Pathways"],
+  },
+  {
     id: "glow-10mg",
     name: "GLOW",
     dosage: "70 mg",

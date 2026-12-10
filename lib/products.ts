@@ -262,6 +262,44 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["retatrutide-20mg", "cjc-1295-ipamorelin", "aod-9604"],
   },
+  "humanin-10mg": {
+    id: "humanin-10mg",
+    name: "Humanin",
+    dosage: "10 mg",
+    price: 59,
+    image: "/humanin.jpg",
+    shortDescription:
+      "Humanin is a mitochondrial-derived peptide studied in preclinical cell models of stress and programmed cell death. These studies do not establish effectiveness in humans. For laboratory research use only.",
+    benefits: ["Mitochondrial Signaling", "Oxidative Stress Research", "Cell Survival Pathways"],
+    // No batch COA attached in-repo — do not claim a purity percentage here.
+    purity: "Documentation on request",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only. Not for human or veterinary use.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "Not for human or veterinary use. Research findings from cell models do not establish clinical effectiveness.",
+    },
+    detailedBenefits: [
+      {
+        title: "Mitochondrial Signaling",
+        description: "Researchers study Humanin as a mitochondrial-derived signal in cellular stress-response models.",
+      },
+      {
+        title: "Oxidative Stress Research",
+        description: "Cell studies have examined how Humanin relates to cellular responses under oxidative stress conditions.",
+      },
+      {
+        title: "Cell Survival Pathways",
+        description:
+          "Preclinical work has explored pathways linked to programmed cell death in laboratory models. This does not establish effectiveness in humans.",
+      },
+    ],
+    relatedProducts: ["mots-c-10mg", "ss-31-10mg", "nad-plus-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",
