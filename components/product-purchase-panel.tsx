@@ -3,12 +3,16 @@
 import { useMemo, useState } from "react"
 import { Minus, Plus } from "lucide-react"
 import { AddToCartRequestButton } from "@/components/add-to-cart-request-button"
+import { useCurrency } from "@/components/currency-provider"
 import { useLanguage } from "@/components/language-provider"
-import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import type { Product } from "@/lib/products"
-import { formatUsd } from "@/lib/currency"
-import { getLocalizedPeptideShortDescription } from "@/lib/product-translations"
+import {
+  getLocalizedPeptideBenefits,
+  getLocalizedPeptideDosage,
+  getLocalizedPeptideName,
+  getLocalizedPeptideShortDescription,
+} from "@/lib/product-translations"
 
 interface ProductPurchasePanelProps {
   product: Product
@@ -25,6 +29,7 @@ const bacteriostaticWaterOptions = [
 
 export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   const { locale } = useLanguage()
+  const { formatPrice } = useCurrency()
   const isRetatrutide = product.id === "retatrutide-20mg"
   const isBacteriostaticWater = product.id === "bacteriostatic-water"
   const [selectedDosage, setSelectedDosage] = useState("20 mg")
@@ -33,7 +38,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
 
   const selectedDosageOption = useMemo(() => {
     if (!isRetatrutide) return null
-    return retatrutideOptions.find((option) => option.dosage === selectedDosage) ?? retatrutideOptions[1]
+    return retatrutideOptions.find((option) => option.dosage === selectedDosage) ?? retatrutideOptions[0]
   }, [isRetatrutide, selectedDosage])
 
   const selectedVolumeOption = useMemo(() => {
@@ -41,9 +46,15 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
     return bacteriostaticWaterOptions.find((option) => option.dosage === selectedVolume) ?? bacteriostaticWaterOptions[0]
   }, [isBacteriostaticWater, selectedVolume])
 
-  const displayDosage = selectedDosageOption?.dosage ?? selectedVolumeOption?.dosage ?? product.dosage
+  const displayDosage =
+    selectedDosageOption?.dosage ??
+    selectedVolumeOption?.dosage ??
+    getLocalizedPeptideDosage(product, locale)
   const displayPrice = selectedDosageOption?.price ?? selectedVolumeOption?.price ?? product.price
+  const displayPriceAzn = selectedDosageOption || selectedVolumeOption ? undefined : product.priceAzn
+  const name = getLocalizedPeptideName(product, locale)
   const description = getLocalizedPeptideShortDescription(product.id, product.shortDescription, locale)
+  const benefits = getLocalizedPeptideBenefits(product, locale)
   const t = locale === "ru"
     ? {
         selectDosage: "Выберите дозировку",
@@ -51,6 +62,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         decrease: "Уменьшить количество",
         increase: "Увеличить количество",
         sendRequest: "Отправить запрос",
+        researchOnly: "Только для лабораторных исследований.",
       }
     : {
         selectDosage: "Select dosage",
@@ -58,13 +70,15 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         decrease: "Decrease quantity",
         increase: "Increase quantity",
         sendRequest: "Send Request",
+        researchOnly: "For laboratory research use only.",
       }
 
   return (
     <div className="flex flex-col">
-      <h1 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">{product.name}</h1>
+      <h1 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">{name}</h1>
       <p className="mt-1 text-lg text-muted-foreground">{displayDosage}</p>
       <p className="mt-4 text-foreground">{description}</p>
+      <p className="mt-3 text-sm font-medium text-amber-800">{t.researchOnly}</p>
 
       {isRetatrutide && (
         <div className="mt-5">
@@ -83,7 +97,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
                       : "border-border bg-background text-foreground hover:border-primary/40"
                   }`}
                 >
-                  {option.dosage} - {formatUsd(option.price)}
+                  {option.dosage} - {formatPrice(option.price)}
                 </button>
               )
             })}
@@ -108,7 +122,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
                       : "border-border bg-background text-foreground hover:border-primary/40"
                   }`}
                 >
-                  {option.dosage} - {formatUsd(option.price)}
+                  {option.dosage} - {formatPrice(option.price)}
                 </button>
               )
             })}
@@ -117,14 +131,14 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {product.benefits.map((benefit) => (
+        {benefits.map((benefit) => (
           <Badge key={benefit} variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/10">
             {benefit}
           </Badge>
         ))}
       </div>
 
-      <div className="mt-6 text-3xl font-bold text-foreground">{formatUsd(displayPrice)}</div>
+      <div className="mt-6 text-3xl font-bold text-foreground">{formatPrice(displayPrice, displayPriceAzn)}</div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center rounded-lg border border-border">
@@ -148,7 +162,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
           </button>
         </div>
         <AddToCartRequestButton
-          productLabel={`${product.name} (${displayDosage}) x${quantity}`}
+          productLabel={`${name} (${displayDosage}) x${quantity}`}
           size="lg"
           className="flex-1 sm:flex-none sm:px-12"
         >

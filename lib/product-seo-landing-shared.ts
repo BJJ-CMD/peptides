@@ -5,6 +5,7 @@ export type ProductSeoProductSnapshot = {
   image: string
   dosage: string
   price: number
+  priceAzn?: number
 }
 
 export function getProductSeoSnapshot(productId: string): ProductSeoProductSnapshot | null {
@@ -15,5 +16,6 @@ export function getProductSeoSnapshot(productId: string): ProductSeoProductSnaps
     image: product.image,
     dosage: product.dosage,
     price: product.price,
+    priceAzn: product.priceAzn,
   }
 }

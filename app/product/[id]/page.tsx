@@ -4,11 +4,16 @@ import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Footer } from "@/components/footer"
+import { FormattedProductPrice } from "@/components/formatted-product-price"
 import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/product-image-placeholder"
 import { ProductPurchasePanel } from "@/components/product-purchase-panel"
-import { formatUsd } from "@/lib/currency"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
 import { getAllProducts, getProduct, getRelatedProducts } from "@/lib/products"
+import {
+  getLocalizedPeptideDetailedBenefits,
+  getLocalizedPeptideDosage,
+  getLocalizedPeptideName,
+} from "@/lib/product-translations"
 import { SITE_URL } from "@/lib/site-url"
 
 export function generateStaticParams() {
@@ -109,20 +114,20 @@ export default async function ProductPage({
   }
 
   const related = getRelatedProducts(product.relatedProducts)
+  const productName = getLocalizedPeptideName(product, locale)
+  const detailedBenefits = getLocalizedPeptideDetailedBenefits(product, locale)
 
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-1">
-        {/* Product Hero */}
         <section className="bg-background py-8 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-              {/* Product Image */}
               <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-secondary/30 p-4 sm:p-8 lg:p-12">
                 {productHasCatalogImage(product.image) ? (
                   <Image
                     src={product.image}
-                    alt={product.name}
+                    alt={productName}
                     width={300}
                     height={450}
                     className="h-auto max-h-[400px] w-auto object-contain"
@@ -135,22 +140,20 @@ export default async function ProductPage({
                 )}
               </div>
 
-              {/* Product Info */}
               <ProductPurchasePanel product={product} />
             </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
         <section className="bg-background py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-foreground">
               {t.researchBenefits}
             </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {product.detailedBenefits.map((benefit, index) => (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {detailedBenefits.map((benefit) => (
                 <div
-                  key={index}
+                  key={benefit.title}
                   className="rounded-xl border border-border/50 bg-secondary/30 p-6"
                 >
                   <h3 className="font-semibold text-foreground">{benefit.title}</h3>
@@ -163,7 +166,6 @@ export default async function ProductPage({
           </div>
         </section>
 
-        {/* Related Products */}
         {related.length > 0 && (
           <section className="border-t border-border/50 bg-secondary/30 py-12">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -171,7 +173,10 @@ export default async function ProductPage({
                 {t.relatedProducts}
               </h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((relatedProduct) => (
+                {related.map((relatedProduct) => {
+                  const relatedName = getLocalizedPeptideName(relatedProduct, locale)
+                  const relatedDosage = getLocalizedPeptideDosage(relatedProduct, locale)
+                  return (
                   <Link
                     key={relatedProduct.id}
                     href={`/product/${relatedProduct.id}`}
@@ -182,7 +187,7 @@ export default async function ProductPage({
                         <div className="relative flex h-full w-full items-center justify-center p-1">
                           <Image
                             src={relatedProduct.image}
-                            alt={relatedProduct.name}
+                            alt={relatedName}
                             width={60}
                             height={90}
                             className="h-auto w-auto object-contain"
@@ -194,17 +199,21 @@ export default async function ProductPage({
                     </div>
                     <div className="flex flex-col">
                       <h3 className="font-semibold text-foreground group-hover:text-primary">
-                        {relatedProduct.name}
+                        {relatedName}
                       </h3>
                       <p className="text-sm text-muted-foreground">
-                        {relatedProduct.dosage}
+                        {relatedDosage}
                       </p>
                       <p className="mt-auto font-bold text-foreground">
-                        {formatUsd(relatedProduct.price)}
+                        <FormattedProductPrice
+                          usdAmount={relatedProduct.price}
+                          priceAzn={relatedProduct.priceAzn}
+                        />
                       </p>
                     </div>
                   </Link>
-                ))}
+                  )
+                })}
               </div>
             </div>
           </section>

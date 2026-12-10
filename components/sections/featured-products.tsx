@@ -5,9 +5,14 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { useCurrency } from "@/components/currency-provider"
 import { useLanguage } from "@/components/language-provider"
 import { FlaskConical } from "lucide-react"
-import { formatUsd } from "@/lib/currency"
+import {
+  getLocalizedPeptideBenefits,
+  getLocalizedPeptideDosage,
+  getLocalizedPeptideName,
+} from "@/lib/product-translations"
 
 const products = [
   {
@@ -25,6 +30,15 @@ const products = [
     price: 149.99,
     image: "/motsc.png",
     benefits: ["Mitochondrial Support", "Metabolic Health", "Endurance"],
+  },
+  {
+    id: "humanin-10mg",
+    name: "Humanin",
+    dosage: "10 mg",
+    price: 59,
+    priceAzn: 100,
+    image: "/humanin.jpg",
+    benefits: ["Mitochondrial Signaling", "Oxidative Stress Research", "Cell Survival Pathways"],
   },
   {
     id: "glow-10mg",
@@ -102,7 +116,10 @@ const products = [
 
 export function FeaturedProductsSection() {
   const { locale } = useLanguage()
+  const { formatPrice } = useCurrency()
   const readMoreLabel = locale === "ru" ? "Подробнее" : "Read more"
+  const highlightsLabel = locale === "ru" ? "Кратко" : "Highlights"
+  const labTestedLabel = locale === "ru" ? "Для исследований" : "Research Use"
 
   return (
     <section className="border-t border-border/50 bg-secondary/30 py-16 sm:py-24">
@@ -122,43 +139,43 @@ export function FeaturedProductsSection() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 pr-1 sm:mt-10 sm:grid-cols-2 sm:gap-6 sm:pr-0 lg:grid-cols-3 lg:gap-8 lg:px-0 lg:pr-8 xl:grid-cols-3 xl:gap-10 xl:pr-10 2xl:grid-cols-4 2xl:gap-10 2xl:pr-12">
-          {products.map((product) => (
+          {products.map((product) => {
+            const name = getLocalizedPeptideName(product, locale)
+            const dosage = getLocalizedPeptideDosage(product, locale)
+            const benefits = getLocalizedPeptideBenefits(product, locale)
+            return (
             <div
               key={product.id}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-background transition-all hover:border-primary/30 hover:shadow-lg lg:overflow-visible lg:shadow-sm lg:hover:shadow-xl"
             >
-              {/* Lab Tested Badge */}
               <div className="absolute right-3 top-3 z-[25]">
                 <Badge variant="secondary" className="gap-1 bg-background/90 backdrop-blur-sm">
                   <FlaskConical className="h-3 w-3" />
-                  Lab Tested
+                  {labTestedLabel}
                 </Badge>
               </div>
 
               <Link href={`/product/${product.id}`} className="flex min-h-0 flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/30 focus-visible:ring-offset-2">
-                {/* Product Image */}
                 <div className="relative flex h-[390px] items-center justify-center overflow-hidden bg-secondary/50 p-6 sm:h-48 sm:p-4 lg:h-56 lg:p-6 xl:h-60">
                   <Image
                     src={product.image}
-                    alt={product.name}
+                    alt={name}
                     width={120}
                     height={180}
                     className="h-full w-auto scale-[1.04] object-contain transition-transform group-hover:scale-[1.06] sm:scale-100 sm:group-hover:scale-105 lg:scale-100 lg:group-hover:scale-[1.04]"
                   />
                 </div>
 
-                {/* Product Info */}
                 <div className="relative flex flex-1 flex-col p-5 sm:p-4 lg:p-5">
                   <h3 className="text-2xl font-semibold leading-tight text-foreground sm:text-lg lg:text-xl">
-                    {product.name}
+                    {name}
                   </h3>
                   <p className="mt-1 text-xl leading-tight text-muted-foreground sm:text-sm lg:text-base">
-                    {product.dosage}
+                    {dosage}
                   </p>
 
-                  {/* Phone / tablet: chips always visible (unchanged intent below lg) */}
                   <div className="mt-4 flex flex-wrap gap-2 sm:mt-3 sm:gap-1.5 lg:hidden">
-                    {product.benefits.map((benefit) => (
+                    {benefits.map((benefit) => (
                       <span
                         key={`${product.id}-m-${benefit}`}
                         className="rounded-full bg-primary/10 px-2.5 py-1 text-sm leading-tight text-primary sm:px-2 sm:py-0.5 sm:text-xs"
@@ -170,15 +187,14 @@ export function FeaturedProductsSection() {
                 </div>
               </Link>
 
-              {/* Desktop (lg+): highlights fly out to the RIGHT so they never cover Add to Cart */}
               <div
                 className="pointer-events-none invisible absolute left-full top-1/2 z-30 ml-2 w-[min(14rem,calc(100vw-2rem))] max-w-[220px] -translate-y-1/2 translate-x-2 opacity-0 shadow-none transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 max-lg:hidden 2xl:ml-3"
                 aria-hidden
               >
                 <div className="flex flex-col gap-2 rounded-xl border border-border/60 bg-background p-3 shadow-xl ring-1 ring-black/5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Highlights</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{highlightsLabel}</p>
                   <div className="flex flex-col gap-1.5">
-                    {product.benefits.map((benefit) => (
+                    {benefits.map((benefit) => (
                       <span
                         key={`${product.id}-d-${benefit}`}
                         className="w-fit rounded-full bg-primary/10 px-2.5 py-1 text-xs leading-tight text-primary"
@@ -190,14 +206,13 @@ export function FeaturedProductsSection() {
                 </div>
               </div>
 
-              {/* Price + CTA outside link (valid HTML; desktop: full-width CTA; tablet: hover-reveal unchanged) */}
               <div className="border-t border-border/40 px-5 pb-5 pt-4 sm:px-4 lg:px-5">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-stretch lg:gap-3">
                   <Link
                     href={`/product/${product.id}`}
                     className="text-2xl font-bold tabular-nums leading-none text-foreground transition-colors hover:text-[#14B8A6] sm:text-xl lg:text-2xl"
                   >
-                    {formatUsd(product.price)}
+                    {formatPrice(product.price, "priceAzn" in product ? product.priceAzn : undefined)}
                   </Link>
                   <Button
                     asChild
@@ -209,7 +224,8 @@ export function FeaturedProductsSection() {
                 </div>
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

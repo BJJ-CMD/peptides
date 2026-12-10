@@ -5,7 +5,9 @@ import { Analytics } from '@vercel/analytics/next'
 import { CartRequestProvider } from '@/components/cart-request-provider'
 import { ConsentGate } from '@/components/consent-gate'
 import { Header } from '@/components/header'
+import { CurrencyProvider } from "@/components/currency-provider"
 import { LanguageProvider } from "@/components/language-provider"
+import { CURRENCY_COOKIE_NAME, normalizeCurrency } from "@/lib/currency"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
 import { SITE_URL } from "@/lib/site-url"
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, organizationJsonLd } from "@/lib/social-links"
@@ -57,7 +59,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const locale = normalizeLocale((await cookies()).get(LOCALE_COOKIE_NAME)?.value)
+  const cookieStore = await cookies()
+  const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE_NAME)?.value)
+  const currency = normalizeCurrency(cookieStore.get(CURRENCY_COOKIE_NAME)?.value)
 
   return (
     <html lang={locale} className="bg-background">
@@ -67,12 +71,14 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <LanguageProvider initialLocale={locale}>
-          <ConsentGate>
-            <CartRequestProvider>
-              <Header />
-              {children}
-            </CartRequestProvider>
-          </ConsentGate>
+          <CurrencyProvider initialCurrency={currency}>
+            <ConsentGate>
+              <CartRequestProvider>
+                <Header />
+                {children}
+              </CartRequestProvider>
+            </ConsentGate>
+          </CurrencyProvider>
         </LanguageProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
