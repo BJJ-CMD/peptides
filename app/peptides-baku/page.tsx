@@ -2,15 +2,14 @@ import type { Metadata } from "next"
 import { SeoRegionalLanding } from "@/components/seo-regional-landing"
 import { peptidesBakuContent } from "@/lib/seo-regional-pages"
 import { SITE_URL } from "@/lib/site-url"
+import { regionalLanguageAlternates } from "@/lib/regional-language"
 
 export const metadata: Metadata = {
   title: "Research Peptides in Baku | Pure Amino Peptides",
   description:
     "Research-grade peptides for Baku laboratories with COA, lab reports, and purity verification. Serving scientific teams across Azerbaijan. Research use only.",
   robots: { index: true, follow: true },
-  alternates: {
-    canonical: `${SITE_URL}/peptides-baku`,
-  },
+  alternates: regionalLanguageAlternates("baku", "en"),
   openGraph: {
     title: "Research Peptides in Baku | Pure Amino Peptides",
     description:

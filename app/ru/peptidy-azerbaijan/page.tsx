@@ -2,15 +2,14 @@ import type { Metadata } from "next"
 import { SeoRegionalLanding } from "@/components/seo-regional-landing"
 import { peptidyAzerbaijanContent } from "@/lib/seo-regional-pages"
 import { SITE_URL } from "@/lib/site-url"
+import { regionalLanguageAlternates } from "@/lib/regional-language"
 
 export const metadata: Metadata = {
   title: "Исследовательские пептиды в Азербайджане | Pure Amino Peptides",
   description:
     "Исследовательские пептиды в Азербайджане с лабораторными отчетами, COA и проверкой чистоты по запросу. Только для исследовательского использования.",
   robots: { index: true, follow: true },
-  alternates: {
-    canonical: `${SITE_URL}/ru/peptidy-azerbaijan`,
-  },
+  alternates: regionalLanguageAlternates("azerbaijan", "ru"),
   openGraph: {
     title: "Исследовательские пептиды в Азербайджане | Pure Amino Peptides",
     description:
