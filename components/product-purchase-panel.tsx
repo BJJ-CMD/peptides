@@ -64,6 +64,9 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   return (
     <div className="flex flex-col">
       <h1 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">{product.name}</h1>
+      <p className="mt-3 text-sm font-medium text-amber-800">
+        {locale === "ru" ? "Только для лабораторных исследований." : "For laboratory research use only."}
+      </p>
       <p className="mt-1 text-lg text-muted-foreground">{displayDosage}</p>
       <p className="mt-4 text-foreground">{description}</p>
 
