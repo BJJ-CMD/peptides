@@ -4,16 +4,20 @@ import type { Product } from "@/lib/products"
 const RU_PRODUCT_NAMES: Record<string, string> = {
   "humanin-10mg": "Хуманин (Humanin)",
   "vip-10mg": "VIP (вазоактивный интестинальный пептид)",
+  tirzepatide: "Тирзепатид (Tirzepatide)",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "humanin-10mg": "10 мг",
   "vip-10mg": "10 мг",
+  tirzepatide: "40 / 50 / 60 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
   "retatrutide-20mg":
     "Тройной агонист рецепторов GLP-1, GIP и глюкагона, изучаемый для комплексной метаболической поддержки. Исследуется в контексте контроля аппетита, увеличения энергозатрат и поддержания здорового уровня глюкозы.",
+  tirzepatide:
+    "Тирзепатид — пептид, активирующий рецепторы ГИП (GIP) и ГПП-1 (GLP-1). Исследователи изучают, как активация этих двух типов рецепторов влияет на регуляцию уровня глюкозы, секрецию инсулина и сигналы, участвующие в регуляции аппетита.",
   "bpc-157-10mg":
     "Body Protection Compound-157 — пентадекпептид, производный компонентов желудочного сока, исследуемый как тканезащитный пептид. Изучается для поддержки заживления мягких тканей, связок и сухожилий, а также путей восстановления ЖКТ и ангиогенеза.",
   "tb-500-10mg":
@@ -79,6 +83,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
       ? "Флакон VIP (вазоактивный интестинальный пептид) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "VIP 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
+  if (product.id === "tirzepatide") {
+    return locale === "ru"
+      ? "Флакон Тирзепатид (Tirzepatide), Pure Amino Peptides, только для лабораторных исследований"
+      : "Tirzepatide research peptide vial, Pure Amino Peptides, for laboratory use only"
+  }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
   return locale === "ru" ? `${name}, ${dosage}` : `${name}, ${dosage}`
@@ -124,6 +133,25 @@ export function getLocalizedDetailedBenefits(
         title: "Физиология сосудов",
         description:
           "В лабораторных исследованиях изучают влияние VIP на расслабление гладкой мускулатуры сосудов.",
+      },
+    ]
+  }
+  if (product.id === "tirzepatide") {
+    return [
+      {
+        title: "Инкретиновая сигнализация",
+        description:
+          "Изучают, как тирзепатид активирует рецепторы ГИП и ГПП-1 и как взаимодействуют эти сигнальные пути.",
+      },
+      {
+        title: "Регуляция уровня глюкозы",
+        description:
+          "Исследуют влияние тирзепатида на секрецию инсулина в зависимости от уровня глюкозы, а также на уровень глюкагона.",
+      },
+      {
+        title: "Регуляция аппетита",
+        description:
+          "Изучают, как сигналы от этих рецепторов влияют на аппетит и потребление пищи.",
       },
     ]
   }

@@ -62,6 +62,7 @@ const peptides = [
 
 const inStockInMainShop = new Set([
   "retatrutide",
+  "tirzepatide",
   "bpc157",
   "tb500",
   "wolverine",

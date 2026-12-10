@@ -57,8 +57,12 @@ export function CurrencySelector() {
   )
 }
 
+export function useDisplayCurrency() {
+  return useContext(CurrencyContext)
+}
+
 export function DisplayPrice({ usd }: { usd: number }) {
-  const { currency } = useContext(CurrencyContext)
+  const { currency } = useDisplayCurrency()
   const { locale } = useLanguage()
   const usdLabel = formatUsd(usd)
   if (currency === "USD") return <>{usdLabel}</>

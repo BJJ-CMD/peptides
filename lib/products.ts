@@ -97,6 +97,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["aod-9604", "bpc-157-10mg", "cjc-1295-ipamorelin"],
   },
+  "tirzepatide": {
+    id: "tirzepatide",
+    name: "Tirzepatide",
+    dosage: "40 / 50 / 60 mg",
+    // Default / catalog card price (40 mg). Variant prices: 40→148, 50→177, 60→206.
+    price: 148,
+    image: "/tirzepatide.jpg",
+    shortDescription:
+      "Tirzepatide is a peptide that activates both GIP and GLP-1 receptors. Researchers study how this dual receptor activity affects glucose regulation, insulin secretion, and signals involved in appetite.",
+    benefits: ["Dual GIP and GLP-1 Receptor Activity", "Glucose Regulation Research", "Appetite Signaling Research"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "fat-loss",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Incretin Signaling",
+        description:
+          "Studies examine how tirzepatide activates GIP and GLP-1 receptors and how the two signaling pathways interact.",
+      },
+      {
+        title: "Glucose Regulation",
+        description:
+          "Research explores its effects on glucose-dependent insulin secretion and glucagon levels.",
+      },
+      {
+        title: "Appetite Signaling",
+        description:
+          "Studies investigate how these receptor pathways influence appetite and food intake.",
+      },
+    ],
+    relatedProducts: ["retatrutide-20mg", "mots-c-10mg", "tesamorelin-10mg"],
+  },
   "bpc-157-10mg": {
     id: "bpc-157-10mg",
     name: "BPC-157",

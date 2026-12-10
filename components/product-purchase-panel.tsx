@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react"
 import { Minus, Plus } from "lucide-react"
 import { AddToCartRequestButton } from "@/components/add-to-cart-request-button"
-import { DisplayPrice } from "@/components/display-currency"
+import { DisplayPrice, useDisplayCurrency } from "@/components/display-currency"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import type { Product } from "@/lib/products"
-import { formatUsd } from "@/lib/currency"
+import { formatEstimatedAzn, formatUsd } from "@/lib/currency"
 import {
   getLocalizedPeptideDosage,
   getLocalizedPeptideName,
@@ -18,9 +18,16 @@ interface ProductPurchasePanelProps {
   product: Product
 }
 
-const retatrutideOptions = [
-  { dosage: "20 mg", price: 210.99 },
-]
+type DosageOption = { dosage: string; price: number }
+
+const DOSAGE_OPTIONS_BY_PRODUCT: Record<string, DosageOption[]> = {
+  "retatrutide-20mg": [{ dosage: "20 mg", price: 210.99 }],
+  tirzepatide: [
+    { dosage: "40 mg", price: 148 },
+    { dosage: "50 mg", price: 177 },
+    { dosage: "60 mg", price: 206 },
+  ],
+}
 
 const bacteriostaticWaterOptions = [
   { dosage: "3 ml", price: 5.99 },
@@ -38,20 +45,32 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования иммунных клеток",
     "Физиология сосудов",
   ],
+  tirzepatide: [
+    "Активация рецепторов ГИП и ГПП-1",
+    "Исследования регуляции уровня глюкозы",
+    "Исследования регуляции аппетита",
+  ],
+}
+
+function localizeAmountLabel(label: string, locale: "en" | "ru"): string {
+  if (locale !== "ru") return label
+  return label.replace(/\bmg\b/gi, "мг").replace(/\bml\b/gi, "мл")
 }
 
 export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   const { locale } = useLanguage()
-  const isRetatrutide = product.id === "retatrutide-20mg"
+  const { currency } = useDisplayCurrency()
+  const dosageOptions = DOSAGE_OPTIONS_BY_PRODUCT[product.id]
+  const hasDosageOptions = Boolean(dosageOptions?.length)
   const isBacteriostaticWater = product.id === "bacteriostatic-water"
-  const [selectedDosage, setSelectedDosage] = useState("20 mg")
+  const [selectedDosage, setSelectedDosage] = useState(dosageOptions?.[0]?.dosage ?? "20 mg")
   const [selectedVolume, setSelectedVolume] = useState("3 ml")
   const [quantity, setQuantity] = useState(1)
 
   const selectedDosageOption = useMemo(() => {
-    if (!isRetatrutide) return null
-    return retatrutideOptions.find((option) => option.dosage === selectedDosage) ?? retatrutideOptions[0]
-  }, [isRetatrutide, selectedDosage])
+    if (!dosageOptions?.length) return null
+    return dosageOptions.find((option) => option.dosage === selectedDosage) ?? dosageOptions[0]
+  }, [dosageOptions, selectedDosage])
 
   const selectedVolumeOption = useMemo(() => {
     if (!isBacteriostaticWater) return null
@@ -59,13 +78,18 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   }, [isBacteriostaticWater, selectedVolume])
 
   const name = getLocalizedPeptideName(product, locale)
-  const displayDosage =
+  const displayDosage = localizeAmountLabel(
     selectedDosageOption?.dosage ??
-    selectedVolumeOption?.dosage ??
-    getLocalizedPeptideDosage(product, locale)
+      selectedVolumeOption?.dosage ??
+      getLocalizedPeptideDosage(product, locale),
+    locale,
+  )
   const displayPrice = selectedDosageOption?.price ?? selectedVolumeOption?.price ?? product.price
   const description = getLocalizedPeptideShortDescription(product.id, product.shortDescription, locale)
   const benefits = locale === "ru" ? (RU_BENEFITS[product.id] ?? product.benefits) : product.benefits
+  const requestPrice = currency === "AZN" ? formatEstimatedAzn(displayPrice, locale) : formatUsd(displayPrice)
+  const optionPriceLabel = (usd: number) =>
+    currency === "AZN" ? formatEstimatedAzn(usd, locale) : formatUsd(usd)
   const t = locale === "ru"
     ? {
         selectDosage: "Выберите дозировку",
@@ -91,11 +115,11 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
       <p className="mt-1 text-lg text-muted-foreground">{displayDosage}</p>
       <p className="mt-4 text-foreground">{description}</p>
 
-      {isRetatrutide && (
+      {hasDosageOptions && dosageOptions && (
         <div className="mt-5">
           <p className="text-sm font-medium text-foreground">{t.selectDosage}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {retatrutideOptions.map((option) => {
+            {dosageOptions.map((option) => {
               const isSelected = option.dosage === selectedDosage
               return (
                 <button
@@ -108,7 +132,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
                       : "border-border bg-background text-foreground hover:border-primary/40"
                   }`}
                 >
-                  {option.dosage} - {formatUsd(option.price)}
+                  {localizeAmountLabel(option.dosage, locale)} - {optionPriceLabel(option.price)}
                 </button>
               )
             })}
@@ -133,7 +157,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
                       : "border-border bg-background text-foreground hover:border-primary/40"
                   }`}
                 >
-                  {option.dosage} - {formatUsd(option.price)}
+                  {localizeAmountLabel(option.dosage, locale)} - {optionPriceLabel(option.price)}
                 </button>
               )
             })}
@@ -175,7 +199,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
           </button>
         </div>
         <AddToCartRequestButton
-          productLabel={`${name} (${displayDosage}) x${quantity}`}
+          productLabel={`${name} (${displayDosage}, ${requestPrice}) x${quantity}`}
           size="lg"
           className="flex-1 sm:flex-none sm:px-12"
         >
