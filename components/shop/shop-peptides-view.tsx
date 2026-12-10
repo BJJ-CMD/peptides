@@ -436,7 +436,9 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
             {name}
           </Link>
         </h2>
-        <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{dosage}</p>
+        {dosage ? (
+          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{dosage}</p>
+        ) : null}
         <p className="text-base font-bold tabular-nums text-slate-900 sm:text-lg"><DisplayPrice usd={product.price} /></p>
         <Button
           asChild

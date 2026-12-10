@@ -496,6 +496,48 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["tesamorelin-10mg", "retatrutide-20mg", "mots-c-10mg"],
   },
+  kpv: {
+    id: "kpv",
+    name: "KPV",
+    // Vial label does not state a milligram amount.
+    dosage: "",
+    // Price pending — DisplayPrice shows "Price on request" when unset.
+    price: 0,
+    image: "/kpv.jpg",
+    shortDescription:
+      "KPV is the C-terminal tripeptide of α-melanocyte-stimulating hormone (Lys-Pro-Val). Laboratory studies have examined how this fragment relates to inflammatory signaling in epithelial and immune cell models, including pathways linked to NF-κB activity and chemokine responses.",
+    benefits: ["α-MSH Fragment", "Inflammatory Signaling Research", "Epithelial Cell Models"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "recovery",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Inflammatory Signaling",
+        description:
+          "Cell studies have examined how KPV relates to NF-κB and related inflammatory signaling pathways in epithelial and immune cell models.",
+      },
+      {
+        title: "Epithelial Transport Models",
+        description:
+          "Research has explored PepT1-associated uptake of KPV in intestinal epithelial systems used to study mucosal inflammatory responses.",
+      },
+      {
+        title: "Chemokine Responses",
+        description:
+          "Experimental work has assessed effects on chemokine and cytokine readouts in stimulated epithelial cell assays.",
+      },
+    ],
+    relatedProducts: ["bpc-157-10mg", "thymosin-alpha-10mg", "ghk-cu-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",

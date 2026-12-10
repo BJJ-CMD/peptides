@@ -50,6 +50,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "vip-10mg": ["general-health"],
   "p21-10mg": ["cognitive"],
   "thymosin-alpha-10mg": ["general-health", "performance"],
+  kpv: ["general-health", "performance"],
 
   // GH-axis research
   "cjc-1295-ipamorelin": ["muscle", "anti-aging", "performance"],

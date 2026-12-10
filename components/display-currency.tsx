@@ -64,6 +64,9 @@ export function useDisplayCurrency() {
 export function DisplayPrice({ usd }: { usd: number }) {
   const { currency } = useDisplayCurrency()
   const { locale } = useLanguage()
+  if (!(usd > 0)) {
+    return <>{locale === "ru" ? "Цена по запросу" : "Price on request"}</>
+  }
   const usdLabel = formatUsd(usd)
   if (currency === "USD") return <>{usdLabel}</>
   return (
