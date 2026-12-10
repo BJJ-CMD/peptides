@@ -73,7 +73,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         decrease: "Уменьшить количество",
         increase: "Увеличить количество",
         sendRequest: "Отправить запрос",
-        researchOnly: "Только для лабораторных исследований. Не предназначен для применения у людей или животных.",
+        researchOnly: "Только для лабораторного использования",
       }
     : {
         selectDosage: "Select dosage",
@@ -81,7 +81,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         decrease: "Decrease quantity",
         increase: "Increase quantity",
         sendRequest: "Send Request",
-        researchOnly: "For laboratory research use only. Not for human or veterinary use.",
+        researchOnly: "For laboratory use only",
       }
 
   return (
