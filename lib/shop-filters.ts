@@ -32,6 +32,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   // Keep Humanin out of anti-aging filter labels; research listing only.
   "humanin-10mg": ["general-health"],
   "vip-10mg": ["general-health", "cognitive"],
+  "hgh-frag-176-191-5mg": ["weight-loss"],
   "glow-10mg": ["anti-aging", "general-health"],
   "epithalon-10mg": ["anti-aging", "general-health"],
   "tesamorelin-10mg": ["anti-aging", "muscle"],

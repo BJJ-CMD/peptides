@@ -382,6 +382,40 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["thymosin-alpha-10mg", "mots-c-10mg", "humanin-10mg"],
   },
+  "hgh-frag-176-191-5mg": {
+    id: "hgh-frag-176-191-5mg",
+    name: "HGH FRAG 176-191",
+    dosage: "5 mg",
+    // USD list price. AZN display uses the shared estimate (71 × 1.7 → ≈121 AZN).
+    price: 71,
+    image: "/hgh-frag-176-191.jpg",
+    shortDescription:
+      "HGH FRAG 176-191 is a peptide fragment corresponding to residues 176–191 near the C-terminal end of human growth hormone. Research on fragments from this region focuses on lipid metabolism, including how fat cells store and break down lipids in experimental models.",
+    benefits: ["Growth Hormone Fragment", "Lipid Metabolism Research", "Adipocyte Biology"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "fat-loss",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Adipocyte Biology",
+        description: "Laboratory studies examine how peptides from this region interact with fat cells.",
+      },
+      {
+        title: "Lipid Metabolism",
+        description: "Experimental research explores pathways involved in lipid storage and breakdown.",
+      },
+    ],
+    relatedProducts: ["retatrutide-20mg", "tirzepatide", "tesamorelin-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",
