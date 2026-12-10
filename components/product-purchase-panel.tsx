@@ -65,6 +65,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования секретагога GH",
     "Эндокринная сигнализация",
   ],
+  kpv: [
+    "Фрагмент α-MSH",
+    "Исследования воспалительной сигнализации",
+    "Эпителиальные клеточные модели",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {
@@ -102,9 +107,15 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   const displayPrice = selectedDosageOption?.price ?? selectedVolumeOption?.price ?? product.price
   const description = getLocalizedPeptideShortDescription(product.id, product.shortDescription, locale)
   const benefits = locale === "ru" ? (RU_BENEFITS[product.id] ?? product.benefits) : product.benefits
-  const requestPrice = currency === "AZN" ? formatEstimatedAzn(displayPrice, locale) : formatUsd(displayPrice)
+  const priceOnRequest = locale === "ru" ? "Цена по запросу" : "Price on request"
+  const requestPrice =
+    displayPrice > 0
+      ? currency === "AZN"
+        ? formatEstimatedAzn(displayPrice, locale)
+        : formatUsd(displayPrice)
+      : priceOnRequest
   const optionPriceLabel = (usd: number) =>
-    currency === "AZN" ? formatEstimatedAzn(usd, locale) : formatUsd(usd)
+    usd > 0 ? (currency === "AZN" ? formatEstimatedAzn(usd, locale) : formatUsd(usd)) : priceOnRequest
   const t = locale === "ru"
     ? {
         selectDosage: "Выберите дозировку",
@@ -127,7 +138,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
     <div className="flex flex-col">
       <h1 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">{name}</h1>
       <p className="mt-3 text-sm font-medium text-amber-800">{t.researchOnly}</p>
-      <p className="mt-1 text-lg text-muted-foreground">{displayDosage}</p>
+      {displayDosage ? <p className="mt-1 text-lg text-muted-foreground">{displayDosage}</p> : null}
       <p className="mt-4 text-foreground">{description}</p>
 
       {hasDosageOptions && dosageOptions && (
@@ -214,7 +225,11 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
           </button>
         </div>
         <AddToCartRequestButton
-          productLabel={`${name} (${displayDosage}, ${requestPrice}) x${quantity}`}
+          productLabel={
+            displayDosage
+              ? `${name} (${displayDosage}, ${requestPrice}) x${quantity}`
+              : `${name} (${requestPrice}) x${quantity}`
+          }
           size="lg"
           className="flex-1 sm:flex-none sm:px-12"
         >
