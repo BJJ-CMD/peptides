@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, type ReactNode } from "react"
-import { usePathname } from "next/navigation"
+import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
 import { DISPLAY_CURRENCY_COOKIE, formatEstimatedAzn, formatUsd, type DisplayCurrency } from "@/lib/currency"
 
@@ -25,29 +25,34 @@ export function CurrencyProvider({ initialCurrency, children }: {
   return <CurrencyContext.Provider value={{ currency, selectCurrency }}>{children}</CurrencyContext.Provider>
 }
 
+/** Compact USD/AZN toggle matching the EN/RU language switcher. */
 export function CurrencySelector() {
-  const pathname = usePathname()
   const { currency, selectCurrency } = useContext(CurrencyContext)
-  const { locale } = useLanguage()
-
-  if (pathname !== "/" && pathname !== "/products" && !pathname?.startsWith("/product/")) return null
 
   return (
-    <div className="border-b bg-background">
-      <div className="mx-auto flex min-h-12 max-w-7xl flex-wrap items-center justify-end gap-x-3 px-4 py-1 text-xs text-muted-foreground sm:px-6 lg:px-8">
-        <label className="flex items-center gap-2">
-          <span>{locale === "ru" ? "Валюта цен" : "Display currency"}</span>
-          <select
-            value={currency}
-            onChange={(event) => selectCurrency(event.target.value === "AZN" ? "AZN" : "USD")}
-            className="min-h-10 rounded-md border bg-background px-2 text-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            <option value="USD">USD</option>
-            <option value="AZN">AZN</option>
-          </select>
-        </label>
-        {currency === "AZN" && <span>{locale === "ru" ? "Суммы в AZN округлены вверх до целого маната. Базовые цены в USD." : "AZN estimates are rounded up to whole manat. Base prices are in USD."}</span>}
-      </div>
+    <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-0.5" role="group" aria-label="Currency">
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        onClick={() => selectCurrency("USD")}
+        className={`h-7 rounded-md px-2 text-xs font-semibold ${
+          currency === "USD" ? "bg-[#14B8A6] text-white hover:bg-[#0f9f91]" : "text-slate-600 hover:text-slate-900"
+        }`}
+      >
+        USD
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        onClick={() => selectCurrency("AZN")}
+        className={`h-7 rounded-md px-2 text-xs font-semibold ${
+          currency === "AZN" ? "bg-[#14B8A6] text-white hover:bg-[#0f9f91]" : "text-slate-600 hover:text-slate-900"
+        }`}
+      >
+        AZN
+      </Button>
     </div>
   )
 }
