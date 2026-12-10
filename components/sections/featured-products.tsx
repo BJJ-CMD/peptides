@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useLanguage } from "@/components/language-provider"
 import { FlaskConical } from "lucide-react"
-import { formatUsd } from "@/lib/currency"
+import { DisplayPrice } from "@/components/display-currency"
 
 const products = [
   {
@@ -197,7 +197,7 @@ export function FeaturedProductsSection() {
                     href={`/product/${product.id}`}
                     className="text-2xl font-bold tabular-nums leading-none text-foreground transition-colors hover:text-[#14B8A6] sm:text-xl lg:text-2xl"
                   >
-                    {formatUsd(product.price)}
+                    <DisplayPrice usd={product.price} />
                   </Link>
                   <Button
                     asChild

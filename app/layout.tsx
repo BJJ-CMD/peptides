@@ -5,6 +5,8 @@ import { Analytics } from '@vercel/analytics/next'
 import { CartRequestProvider } from '@/components/cart-request-provider'
 import { ConsentGate } from '@/components/consent-gate'
 import { Header } from '@/components/header'
+import { CurrencyProvider, CurrencySelector } from "@/components/display-currency"
+import { DISPLAY_CURRENCY_COOKIE, resolveDisplayCurrency } from "@/lib/currency"
 import { LanguageProvider } from "@/components/language-provider"
 import { RegionalDocumentLanguage } from "@/components/regional-document-language"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
@@ -61,6 +63,10 @@ export default async function RootLayout({
 }>) {
   const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()])
   const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE_NAME)?.value)
+  const currency = resolveDisplayCurrency(
+    requestHeaders.get("x-vercel-ip-country"),
+    cookieStore.get(DISPLAY_CURRENCY_COOKIE)?.value,
+  )
   const regionalLanguage = requestHeaders.get(REGIONAL_LANGUAGE_HEADER)
   const documentLanguage = regionalLanguage === "en" || regionalLanguage === "ru" ? regionalLanguage : locale
 
@@ -75,8 +81,11 @@ export default async function RootLayout({
         <LanguageProvider initialLocale={locale}>
           <ConsentGate>
             <CartRequestProvider>
-              <Header />
-              {children}
+              <CurrencyProvider initialCurrency={currency}>
+                <Header />
+                <CurrencySelector />
+                {children}
+              </CurrencyProvider>
             </CartRequestProvider>
           </ConsentGate>
         </LanguageProvider>
