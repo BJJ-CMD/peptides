@@ -1,12 +1,10 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import Link from "next/link"
 import { Minus, Plus } from "lucide-react"
 import { AddToCartRequestButton } from "@/components/add-to-cart-request-button"
 import { DisplayPrice } from "@/components/display-currency"
 import { useLanguage } from "@/components/language-provider"
-import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import type { Product } from "@/lib/products"
 import { formatUsd } from "@/lib/currency"
@@ -37,14 +35,10 @@ const RU_BENEFITS: Record<string, string[]> = {
   ],
 }
 
-/** Preview-only gate: no purchase/request CTA until market eligibility is confirmed. */
-const SALES_DISABLED_PRODUCT_IDS = new Set(["humanin-10mg"])
-
 export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
   const { locale } = useLanguage()
   const isRetatrutide = product.id === "retatrutide-20mg"
   const isBacteriostaticWater = product.id === "bacteriostatic-water"
-  const salesDisabled = SALES_DISABLED_PRODUCT_IDS.has(product.id)
   const [selectedDosage, setSelectedDosage] = useState("20 mg")
   const [selectedVolume, setSelectedVolume] = useState("3 ml")
   const [quantity, setQuantity] = useState(1)
@@ -75,9 +69,6 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         increase: "Увеличить количество",
         sendRequest: "Отправить запрос",
         researchOnly: "Только для лабораторных исследований. Не предназначен для применения у людей или животных.",
-        salesHold:
-          "Продажа пока не активирована: сначала нужно подтвердить допуск продукта для целевого рынка. Пока доступна только информационная страница.",
-        contact: "Связаться",
       }
     : {
         selectDosage: "Select dosage",
@@ -86,9 +77,6 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         increase: "Increase quantity",
         sendRequest: "Send Request",
         researchOnly: "For laboratory research use only. Not for human or veterinary use.",
-        salesHold:
-          "Sales are not enabled yet. Confirm market eligibility before activating requests. This preview is informational only.",
-        contact: "Contact",
       }
 
   return (
@@ -160,44 +148,35 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         <DisplayPrice usd={displayPrice} />
       </div>
 
-      {salesDisabled ? (
-        <div className="mt-6 space-y-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-4">
-          <p className="text-sm leading-relaxed text-amber-950">{t.salesHold}</p>
-          <Button asChild variant="outline" className="h-11 rounded-xl">
-            <Link href="/contact">{t.contact}</Link>
-          </Button>
-        </div>
-      ) : (
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center rounded-lg border border-border">
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-40"
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              disabled={quantity <= 1}
-              aria-label={t.decrease}
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-            <span className="flex h-10 w-12 items-center justify-center text-sm font-medium">{quantity}</span>
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-foreground"
-              onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-              aria-label={t.increase}
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
-          <AddToCartRequestButton
-            productLabel={`${name} (${displayDosage}) x${quantity}`}
-            size="lg"
-            className="flex-1 sm:flex-none sm:px-12"
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex items-center rounded-lg border border-border">
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-40"
+            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+            disabled={quantity <= 1}
+            aria-label={t.decrease}
           >
-            {t.sendRequest}
-          </AddToCartRequestButton>
+            <Minus className="h-4 w-4" />
+          </button>
+          <span className="flex h-10 w-12 items-center justify-center text-sm font-medium">{quantity}</span>
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+            onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+            aria-label={t.increase}
+          >
+            <Plus className="h-4 w-4" />
+          </button>
         </div>
-      )}
+        <AddToCartRequestButton
+          productLabel={`${name} (${displayDosage}) x${quantity}`}
+          size="lg"
+          className="flex-1 sm:flex-none sm:px-12"
+        >
+          {t.sendRequest}
+        </AddToCartRequestButton>
+      </div>
     </div>
   )
 }
