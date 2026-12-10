@@ -50,6 +50,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования регуляции уровня глюкозы",
     "Исследования регуляции аппетита",
   ],
+  "hgh-frag-176-191-5mg": [
+    "Фрагмент гормона роста",
+    "Исследования липидного обмена",
+    "Биология жировых клеток",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

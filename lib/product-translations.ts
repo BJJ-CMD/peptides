@@ -5,12 +5,14 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "humanin-10mg": "Хуманин (Humanin)",
   "vip-10mg": "VIP (вазоактивный интестинальный пептид)",
   tirzepatide: "Тирзепатид (Tirzepatide)",
+  "hgh-frag-176-191-5mg": "HGH FRAG 176-191",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "humanin-10mg": "10 мг",
   "vip-10mg": "10 мг",
   tirzepatide: "40 / 50 / 60 мг",
+  "hgh-frag-176-191-5mg": "5 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -30,6 +32,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Хуманин — пептид митохондриального происхождения. В доклинических работах его изучают в клеточных моделях стресса и программируемой гибели клеток. Такие исследования не доказывают эффективность у людей. Только для лабораторных исследований. Не предназначен для применения у людей или животных.",
   "vip-10mg":
     "Вазоактивный интестинальный пептид (VIP) — нейропептид из 28 аминокислот, который встречается в центральной и периферической нервной системе. Исследователи изучают, как VIP передаёт сигналы через рецепторы VPAC и как эти сигналы влияют на иммунные клетки и гладкую мускулатуру сосудов.",
+  "hgh-frag-176-191-5mg":
+    "HGH FRAG 176-191 — пептидный фрагмент, соответствующий аминокислотным остаткам 176–191 в C-концевой области гормона роста человека. Фрагменты этой области изучают в экспериментальных моделях липидного обмена, в том числе чтобы понять, как жировые клетки накапливают и расщепляют липиды.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -87,6 +91,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон Тирзепатид (Tirzepatide), Pure Amino Peptides, только для лабораторных исследований"
       : "Tirzepatide research peptide vial, Pure Amino Peptides, for laboratory use only"
+  }
+  if (product.id === "hgh-frag-176-191-5mg") {
+    return locale === "ru"
+      ? "Флакон HGH FRAG 176-191 5 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "HGH FRAG 176-191 5 mg research peptide vial, Pure Amino Peptides, for laboratory use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -152,6 +161,20 @@ export function getLocalizedDetailedBenefits(
         title: "Регуляция аппетита",
         description:
           "Изучают, как сигналы от этих рецепторов влияют на аппетит и потребление пищи.",
+      },
+    ]
+  }
+  if (product.id === "hgh-frag-176-191-5mg") {
+    return [
+      {
+        title: "Биология жировых клеток",
+        description:
+          "В лабораторных исследованиях изучают взаимодействие пептидов этой области с жировыми клетками.",
+      },
+      {
+        title: "Липидный обмен",
+        description:
+          "В экспериментальных моделях изучают процессы накопления и расщепления липидов.",
       },
     ]
   }
