@@ -5,6 +5,7 @@ const enLinks: SeoRegionalLandingContent["links"] = [
   { href: "/lab-reports", label: "Lab reports & COA information" },
   { href: "/faq", label: "Frequently asked questions" },
   { href: "/shipping", label: "Shipping information" },
+  { href: "/refunds", label: "Refund policy" },
   { href: "/contact", label: "Contact our team" },
 ]
 
@@ -13,6 +14,7 @@ const ruLinks: SeoRegionalLandingContent["links"] = [
   { href: "/lab-reports", label: "Лабораторные отчеты и COA" },
   { href: "/faq", label: "Часто задаваемые вопросы" },
   { href: "/shipping", label: "Информация о доставке" },
+  { href: "/refunds", label: "Политика возврата" },
   { href: "/contact", label: "Связаться с нами" },
 ]
 

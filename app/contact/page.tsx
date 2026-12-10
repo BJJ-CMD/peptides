@@ -65,6 +65,9 @@ export default async function ContactPage() {
             <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/lab-reports">
                 {isRu ? "Как запросить лабораторный отчёт" : "How to request a lab report"}
               </Link>
+            <Link className="inline-flex min-h-11 items-center rounded px-1 font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="/refunds">
+              {isRu ? "Политика возврата" : "Refund policy"}
+            </Link>
           </nav>
 
           <div className="mt-7 flex flex-col gap-6 sm:mt-9 sm:gap-7">
