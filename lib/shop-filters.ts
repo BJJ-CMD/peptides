@@ -24,6 +24,7 @@ export const SHOP_FILTER_OPTIONS: { id: ShopFilterId; label: string }[] = [
  */
 const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "retatrutide-20mg": ["weight-loss", "anti-aging"],
+  tirzepatide: ["weight-loss", "anti-aging"],
   "bpc-157-10mg": ["performance", "general-health"],
   "tb-500-10mg": ["performance", "muscle"],
   "wolverine-10mg": ["performance", "general-health"],

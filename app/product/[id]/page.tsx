@@ -13,7 +13,7 @@ import { getLocalizedDetailedBenefits, getProductImageAlt } from "@/lib/product-
 import { SITE_URL } from "@/lib/site-url"
 
 /** Catalog entries kept noindex/out of sitemap until public release is approved. */
-const PREVIEW_CATALOG_PRODUCT_IDS = new Set(["humanin-10mg", "vip-10mg"])
+const PREVIEW_CATALOG_PRODUCT_IDS = new Set(["humanin-10mg", "vip-10mg", "tirzepatide"])
 
 export function generateStaticParams() {
   return getAllProducts().map((product) => ({ id: product.id }))
@@ -62,13 +62,17 @@ export async function generateMetadata({
       ? "Humanin 10 mg | Pure Amino Peptides"
       : product.id === "vip-10mg"
         ? "VIP 10 mg | Pure Amino Peptides"
-        : `${product.name} | Pure Amino Peptides`
+        : product.id === "tirzepatide"
+          ? "Tirzepatide | Pure Amino Peptides"
+          : `${product.name} | Pure Amino Peptides`
   const description =
     product.id === "humanin-10mg"
       ? "Humanin 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
       : product.id === "vip-10mg"
         ? "VIP 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
-        : `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
+        : product.id === "tirzepatide"
+          ? "Tirzepatide research peptide information for laboratory use only. Vial sizes 40 mg, 50 mg, and 60 mg."
+          : `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
   const canonical = `${SITE_URL}/product/${product.id}`
   const ogImage = product.image?.trim() ? product.image : "/og-image.png"
 
