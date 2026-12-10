@@ -6,7 +6,7 @@ import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/product-image-placeholder"
 import { ProductPurchasePanel } from "@/components/product-purchase-panel"
-import { formatUsd } from "@/lib/currency"
+import { DisplayPrice } from "@/components/display-currency"
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/locale"
 import { getAllProducts, getProduct, getRelatedProducts } from "@/lib/products"
 import { SITE_URL } from "@/lib/site-url"
@@ -200,7 +200,7 @@ export default async function ProductPage({
                         {relatedProduct.dosage}
                       </p>
                       <p className="mt-auto font-bold text-foreground">
-                        {formatUsd(relatedProduct.price)}
+                        <DisplayPrice usd={relatedProduct.price} />
                       </p>
                     </div>
                   </Link>
