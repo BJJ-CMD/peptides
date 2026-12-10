@@ -455,6 +455,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["nad-plus-10mg", "thymosin-alpha-10mg", "humanin-10mg"],
   },
+  "cjc-1295-ipamorelin": {
+    id: "cjc-1295-ipamorelin",
+    name: "CJC-1295 + Ipamorelin",
+    dosage: "5 mg + 5 mg",
+    // USD list price for ~100 AZN target. Shared selector: 59 × 1.7 → ≈101 AZN.
+    price: 59,
+    image: "/cjc-1295-ipamorelin.jpg",
+    shortDescription:
+      "A research blend of CJC-1295 (a long-acting GHRH analog) and Ipamorelin (a selective growth hormone secretagogue). Each component has been studied separately for effects on GH-axis signaling; controlled studies of the combination itself remain limited. For laboratory research use only.",
+    benefits: ["GHRH Analog Research", "GH Secretagogue Research", "Endocrine Signaling"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only. Component studies do not establish effects of the combination.",
+    },
+    detailedBenefits: [
+      {
+        title: "GHRH Pathway Signaling",
+        description:
+          "CJC-1295 has been studied as a long-acting GHRH analog in models examining growth hormone and IGF-1 signaling.",
+      },
+      {
+        title: "GH Secretagogue Activity",
+        description:
+          "Ipamorelin has been examined as a selective GHS-R agonist for growth hormone release in experimental systems.",
+      },
+      {
+        title: "Combined Research Use",
+        description:
+          "This vial supplies both peptides for laboratory workflows that study GH-axis signaling pathways. Published work has largely evaluated each peptide on its own.",
+      },
+    ],
+    relatedProducts: ["tesamorelin-10mg", "retatrutide-20mg", "mots-c-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",

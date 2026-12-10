@@ -7,6 +7,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   tirzepatide: "Тирзепатид (Tirzepatide)",
   "hgh-frag-176-191-5mg": "HGH FRAG 176-191",
   "p21-10mg": "P21",
+  "cjc-1295-ipamorelin": "CJC-1295 + Ипаморелин",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -15,6 +16,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   tirzepatide: "40 / 50 / 60 мг",
   "hgh-frag-176-191-5mg": "5 мг",
   "p21-10mg": "10 мг",
+  "cjc-1295-ipamorelin": "5 мг + 5 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -38,6 +40,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "HGH FRAG 176-191 — пептидный фрагмент, соответствующий аминокислотным остаткам 176–191 в C-концевой области гормона роста человека. Фрагменты этой области изучают в экспериментальных моделях липидного обмена, в том числе чтобы понять, как жировые клетки накапливают и расщепляют липиды.",
   "p21-10mg":
     "P21 — исследовательский пептид, разработанный на основе участка цилиарного нейротрофического фактора (CNTF). В доклинических моделях его изучают в связи с нейрогенезом, структурой синапсов и обучением.",
+  "cjc-1295-ipamorelin":
+    "Исследовательская смесь CJC-1295 (длительно действующий аналог GHRH) и ипаморелина (селективный секретагог гормона роста). Каждый компонент изучали отдельно в контексте сигнализации оси GH; контролируемых исследований самой комбинации мало. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -105,6 +109,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон P21 10 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "P21 10 mg research peptide vial, Pure Amino Peptides, for laboratory use only"
+  }
+  if (product.id === "cjc-1295-ipamorelin") {
+    return locale === "ru"
+      ? "Флакон CJC-1295 + Ипаморелин 5 мг + 5 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "CJC-1295 + Ipamorelin 5 mg + 5 mg research peptide vial, Pure Amino Peptides, for laboratory use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -202,6 +211,25 @@ export function getLocalizedDetailedBenefits(
         title: "Обучение и память",
         description:
           "В исследованиях на животных оценивают результаты выполнения заданий на обучение и память.",
+      },
+    ]
+  }
+  if (product.id === "cjc-1295-ipamorelin") {
+    return [
+      {
+        title: "Сигнализация пути GHRH",
+        description:
+          "CJC-1295 изучали как длительно действующий аналог GHRH в моделях сигнализации гормона роста и IGF-1.",
+      },
+      {
+        title: "Активность секретагога GH",
+        description:
+          "Ипаморелин исследовали как селективный агонист GHS-R, связанный с высвобождением гормона роста в экспериментальных системах.",
+      },
+      {
+        title: "Совместное исследовательское применение",
+        description:
+          "Флакон содержит оба пептида для лабораторных работ по сигнальным путям оси GH. В опубликованных работах каждый пептид чаще оценивали отдельно.",
       },
     ]
   }

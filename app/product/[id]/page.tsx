@@ -19,6 +19,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "tirzepatide",
   "hgh-frag-176-191-5mg",
   "p21-10mg",
+  "cjc-1295-ipamorelin",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -45,6 +46,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "P21 10 mg | Pure Amino Peptides",
     description:
       "P21 10 mg research peptide information for laboratory use only. CNTF-region research peptide.",
+  },
+  "cjc-1295-ipamorelin": {
+    title: "CJC-1295 + Ipamorelin 5 mg + 5 mg | Pure Amino Peptides",
+    description:
+      "CJC-1295 + Ipamorelin research peptide blend information for laboratory use only.",
   },
 }
 
