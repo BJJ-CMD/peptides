@@ -28,6 +28,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "tb-500-10mg": ["performance", "muscle"],
   "wolverine-10mg": ["performance", "general-health"],
   "mots-c-10mg": ["anti-aging", "performance"],
+  "humanin-10mg": ["anti-aging", "performance"],
   "glow-10mg": ["anti-aging", "general-health"],
   "epithalon-10mg": ["anti-aging", "general-health"],
   "tesamorelin-10mg": ["anti-aging", "muscle"],

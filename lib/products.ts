@@ -33,7 +33,10 @@ export interface Product {
   id: string
   name: string
   dosage: string
+  /** USD catalog price (primary stored amount). */
   price: number
+  /** Optional explicit AZN price when it must not be derived from the USD rate. */
+  priceAzn?: number
   /** Product photo path or URL; empty string = no image (placeholder in UI). */
   image: string
   shortDescription: string
@@ -260,7 +263,45 @@ const productCatalog: Record<string, Product> = {
           "Studied for possible benefits in age-related declines in metabolic and cellular function.",
       },
     ],
-    relatedProducts: ["retatrutide-20mg", "cjc-1295-ipamorelin", "aod-9604"],
+    relatedProducts: ["retatrutide-20mg", "cjc-1295-ipamorelin", "aod-9604", "humanin-10mg"],
+  },
+  "humanin-10mg": {
+    id: "humanin-10mg",
+    name: "Humanin",
+    dosage: "10 mg",
+    price: 59,
+    priceAzn: 100,
+    image: "/humanin.jpg",
+    shortDescription:
+      "Humanin is a mitochondrial-derived peptide studied for its role in cellular stress responses. Laboratory studies have examined how it affects cell survival under oxidative stress and how it influences pathways involved in programmed cell death.",
+    benefits: ["Mitochondrial Signaling", "Oxidative Stress Research", "Cell Survival Pathways"],
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings"],
+      notes: "For laboratory research use only. Not for human or veterinary use.",
+    },
+    detailedBenefits: [
+      {
+        title: "Mitochondrial Signaling",
+        description: "Researchers study Humanin as a signal involved in how cells respond to stress.",
+      },
+      {
+        title: "Oxidative Stress",
+        description: "Cell studies have explored how Humanin affects cellular responses to oxidative damage.",
+      },
+      {
+        title: "Cell Survival",
+        description:
+          "Preclinical studies have examined its role in pathways that regulate programmed cell death.",
+      },
+    ],
+    relatedProducts: ["mots-c-10mg", "ss-31-10mg", "nad-plus-10mg"],
   },
   "glow-10mg": {
     id: "glow-10mg",

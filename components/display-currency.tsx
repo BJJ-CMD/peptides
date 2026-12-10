@@ -3,7 +3,13 @@
 import { createContext, useContext, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
 import { useLanguage } from "@/components/language-provider"
-import { DISPLAY_CURRENCY_COOKIE, formatEstimatedAzn, formatUsd, type DisplayCurrency } from "@/lib/currency"
+import {
+  DISPLAY_CURRENCY_COOKIE,
+  formatCatalogAzn,
+  formatEstimatedAzn,
+  formatUsd,
+  type DisplayCurrency,
+} from "@/lib/currency"
 
 const CurrencyContext = createContext<{
   currency: DisplayCurrency
@@ -52,16 +58,25 @@ export function CurrencySelector() {
   )
 }
 
-export function DisplayPrice({ usd }: { usd: number }) {
+export function DisplayPrice({ usd, azn }: { usd: number; azn?: number }) {
   const { currency } = useContext(CurrencyContext)
   const { locale } = useLanguage()
   const usdLabel = formatUsd(usd)
   if (currency === "USD") return <>{usdLabel}</>
+
+  const hasCatalogAzn = typeof azn === "number" && Number.isFinite(azn)
+  const aznLabel = hasCatalogAzn ? formatCatalogAzn(azn, locale) : formatEstimatedAzn(usd, locale)
+
   return (
     <span className="inline-flex max-w-full flex-wrap items-baseline gap-x-2">
       <span>
-        <span className="sr-only">{locale === "ru" ? "Приблизительно: " : "Approximately: "}</span>
-        <span aria-hidden="true">≈ </span>{formatEstimatedAzn(usd, locale)}
+        {!hasCatalogAzn ? (
+          <>
+            <span className="sr-only">{locale === "ru" ? "Приблизительно: " : "Approximately: "}</span>
+            <span aria-hidden="true">≈ </span>
+          </>
+        ) : null}
+        {aznLabel}
       </span>
       <span className="whitespace-nowrap text-xs font-normal text-muted-foreground">{usdLabel} USD</span>
     </span>

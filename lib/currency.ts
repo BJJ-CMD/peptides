@@ -22,10 +22,7 @@ export function resolveDisplayCurrency(country: string | null, preference?: stri
   return country?.toUpperCase() === "AZ" ? "AZN" : "USD"
 }
 
-export function formatEstimatedAzn(usd: number, locale: "en" | "ru"): string {
-  // Work in USD cents and tenths of AZN to preserve exact whole-manat boundaries.
-  const usdCents = Math.round(usd * 100)
-  const aznAmount = Math.ceil((usdCents * AZN_TENTHS_PER_USD) / 1000)
+function formatAznAmount(aznAmount: number, locale: "en" | "ru"): string {
   return new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", {
     style: "currency",
     currency: "AZN",
@@ -33,4 +30,16 @@ export function formatEstimatedAzn(usd: number, locale: "en" | "ru"): string {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(aznAmount)
+}
+
+export function formatEstimatedAzn(usd: number, locale: "en" | "ru"): string {
+  // Work in USD cents and tenths of AZN to preserve exact whole-manat boundaries.
+  const usdCents = Math.round(usd * 100)
+  const aznAmount = Math.ceil((usdCents * AZN_TENTHS_PER_USD) / 1000)
+  return formatAznAmount(aznAmount, locale)
+}
+
+/** Format an explicit whole-manat catalog AZN price (not a conversion estimate). */
+export function formatCatalogAzn(azn: number, locale: "en" | "ru"): string {
+  return formatAznAmount(Math.round(azn), locale)
 }
