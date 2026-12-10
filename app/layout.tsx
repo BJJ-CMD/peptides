@@ -5,7 +5,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { CartRequestProvider } from '@/components/cart-request-provider'
 import { ConsentGate } from '@/components/consent-gate'
 import { Header } from '@/components/header'
-import { CurrencyProvider, CurrencySelector } from "@/components/display-currency"
+import { CurrencyProvider } from "@/components/display-currency"
 import { DISPLAY_CURRENCY_COOKIE, resolveDisplayCurrency } from "@/lib/currency"
 import { LanguageProvider } from "@/components/language-provider"
 import { RegionalDocumentLanguage } from "@/components/regional-document-language"
@@ -83,7 +83,6 @@ export default async function RootLayout({
             <CartRequestProvider>
               <CurrencyProvider initialCurrency={currency}>
                 <Header />
-                <CurrencySelector />
                 {children}
               </CurrencyProvider>
             </CartRequestProvider>

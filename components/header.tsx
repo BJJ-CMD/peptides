@@ -13,6 +13,7 @@ import {
   Search,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
+import { CurrencySelector } from "@/components/display-currency"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { useLanguage } from "@/components/language-provider"
 import { BrandLogo } from "@/components/brand-logo"
@@ -104,6 +105,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <CurrencySelector />
           <LanguageSwitcher />
           <Button
             type="button"
@@ -131,6 +133,7 @@ export function Header() {
               <span className="sr-only">{t.searchCatalog}</span>
             </span>
           </Button>
+          <CurrencySelector />
           <LanguageSwitcher />
           <Sheet
             open={isOpen}
