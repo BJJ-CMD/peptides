@@ -18,7 +18,35 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "vip-10mg",
   "tirzepatide",
   "hgh-frag-176-191-5mg",
+  "p21-10mg",
 ])
+
+const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
+  "humanin-10mg": {
+    title: "Humanin 10 mg | Pure Amino Peptides",
+    description:
+      "Humanin 10 mg research peptide information for laboratory use only. Not for human or veterinary use.",
+  },
+  "vip-10mg": {
+    title: "VIP 10 mg | Pure Amino Peptides",
+    description:
+      "VIP 10 mg research peptide information for laboratory use only. Not for human or veterinary use.",
+  },
+  tirzepatide: {
+    title: "Tirzepatide | Pure Amino Peptides",
+    description:
+      "Tirzepatide research peptide information for laboratory use only. Vial sizes 40 mg, 50 mg, and 60 mg.",
+  },
+  "hgh-frag-176-191-5mg": {
+    title: "HGH FRAG 176-191 5 mg | Pure Amino Peptides",
+    description: "HGH FRAG 176-191 5 mg research peptide information for laboratory use only.",
+  },
+  "p21-10mg": {
+    title: "P21 10 mg | Pure Amino Peptides",
+    description:
+      "P21 10 mg research peptide information for laboratory use only. CNTF-region research peptide.",
+  },
+}
 
 export function generateStaticParams() {
   return getAllProducts().map((product) => ({ id: product.id }))
@@ -62,26 +90,11 @@ export async function generateMetadata({
   }
 
   const isPreviewListing = PREVIEW_CATALOG_PRODUCT_IDS.has(product.id)
-  const title =
-    product.id === "humanin-10mg"
-      ? "Humanin 10 mg | Pure Amino Peptides"
-      : product.id === "vip-10mg"
-        ? "VIP 10 mg | Pure Amino Peptides"
-        : product.id === "tirzepatide"
-          ? "Tirzepatide | Pure Amino Peptides"
-          : product.id === "hgh-frag-176-191-5mg"
-            ? "HGH FRAG 176-191 5 mg | Pure Amino Peptides"
-            : `${product.name} | Pure Amino Peptides`
+  const previewMeta = PREVIEW_PRODUCT_META[product.id]
+  const title = previewMeta?.title ?? `${product.name} | Pure Amino Peptides`
   const description =
-    product.id === "humanin-10mg"
-      ? "Humanin 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
-      : product.id === "vip-10mg"
-        ? "VIP 10 mg research peptide information for laboratory use only. Not for human or veterinary use."
-        : product.id === "tirzepatide"
-          ? "Tirzepatide research peptide information for laboratory use only. Vial sizes 40 mg, 50 mg, and 60 mg."
-          : product.id === "hgh-frag-176-191-5mg"
-            ? "HGH FRAG 176-191 5 mg research peptide information for laboratory use only."
-            : `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
+    previewMeta?.description ??
+    `${product.name} is a high-purity, laboratory-grade research peptide with structured protocol and sourcing details.`
   const canonical = `${SITE_URL}/product/${product.id}`
   const ogImage = product.image?.trim() ? product.image : "/og-image.png"
 

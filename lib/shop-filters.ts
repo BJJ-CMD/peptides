@@ -33,6 +33,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "humanin-10mg": ["general-health"],
   "vip-10mg": ["general-health", "cognitive"],
   "hgh-frag-176-191-5mg": ["weight-loss"],
+  "p21-10mg": ["cognitive", "general-health"],
   "glow-10mg": ["anti-aging", "general-health"],
   "epithalon-10mg": ["anti-aging", "general-health"],
   "tesamorelin-10mg": ["anti-aging", "muscle"],

@@ -55,6 +55,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования липидного обмена",
     "Биология жировых клеток",
   ],
+  "p21-10mg": [
+    "Нейротрофическая сигнализация",
+    "Исследования нейрогенеза",
+    "Исследования синапсов",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

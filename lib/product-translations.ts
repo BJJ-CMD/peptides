@@ -6,6 +6,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "vip-10mg": "VIP (вазоактивный интестинальный пептид)",
   tirzepatide: "Тирзепатид (Tirzepatide)",
   "hgh-frag-176-191-5mg": "HGH FRAG 176-191",
+  "p21-10mg": "P21",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -13,6 +14,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "vip-10mg": "10 мг",
   tirzepatide: "40 / 50 / 60 мг",
   "hgh-frag-176-191-5mg": "5 мг",
+  "p21-10mg": "10 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -34,6 +36,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Вазоактивный интестинальный пептид (VIP) — нейропептид из 28 аминокислот, который встречается в центральной и периферической нервной системе. Исследователи изучают, как VIP передаёт сигналы через рецепторы VPAC и как эти сигналы влияют на иммунные клетки и гладкую мускулатуру сосудов.",
   "hgh-frag-176-191-5mg":
     "HGH FRAG 176-191 — пептидный фрагмент, соответствующий аминокислотным остаткам 176–191 в C-концевой области гормона роста человека. Фрагменты этой области изучают в экспериментальных моделях липидного обмена, в том числе чтобы понять, как жировые клетки накапливают и расщепляют липиды.",
+  "p21-10mg":
+    "P21 — исследовательский пептид, разработанный на основе участка цилиарного нейротрофического фактора (CNTF). В доклинических моделях его изучают в связи с нейрогенезом, структурой синапсов и обучением.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -96,6 +100,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон HGH FRAG 176-191 5 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "HGH FRAG 176-191 5 mg research peptide vial, Pure Amino Peptides, for laboratory use only"
+  }
+  if (product.id === "p21-10mg") {
+    return locale === "ru"
+      ? "Флакон P21 10 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "P21 10 mg research peptide vial, Pure Amino Peptides, for laboratory use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -175,6 +184,24 @@ export function getLocalizedDetailedBenefits(
         title: "Липидный обмен",
         description:
           "В экспериментальных моделях изучают процессы накопления и расщепления липидов.",
+      },
+    ]
+  }
+  if (product.id === "p21-10mg") {
+    return [
+      {
+        title: "Нейрогенез",
+        description: "Изучают процессы образования новых нейронов в доклинических моделях.",
+      },
+      {
+        title: "Структура синапсов",
+        description:
+          "Исследуют изменения в контактах между нейронами в экспериментальных моделях.",
+      },
+      {
+        title: "Обучение и память",
+        description:
+          "В исследованиях на животных оценивают результаты выполнения заданий на обучение и память.",
       },
     ]
   }

@@ -71,6 +71,7 @@ const inStockInMainShop = new Set([
   "humanin",
   "vip",
   "hghfrag176191",
+  "p21",
   "glow",
   "epitalon",
   "epithalon",
