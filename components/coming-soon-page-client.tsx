@@ -84,6 +84,7 @@ const inStockInMainShop = new Set([
   "hgh191aa",
   "pt141",
   "dihexa",
+  "igf1lr3",
   "glow",
   "epitalon",
   "epithalon",

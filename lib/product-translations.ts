@@ -15,6 +15,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "hgh-191aa-24iu": "HGH 191AA",
   "pt-141-10mg": "PT-141",
   "dihexa-10mg": "Дигекса (Dihexa)",
+  "igf-1-lr3-1mg": "IGF-1 LR3",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -31,6 +32,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "hgh-191aa-24iu": "24 МЕ",
   "pt-141-10mg": "10 мг",
   "dihexa-10mg": "10 мг",
+  "igf-1-lr3-1mg": "1 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -70,6 +72,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "PT-141 (бремеланотид) — пептид-агонист рецепторов меланокортина. В лабораторных моделях изучают центральную рецепторную активность, связанную с путями возбуждения и автономными ответами. Только для лабораторных исследований.",
   "dihexa-10mg":
     "Дигекса — исследовательский пептид, связанный с ангиотензином IV. В лабораторных моделях изучают синаптическую сигнализацию и когнитивные пути, а также механизмы, связанные с фактором роста гепатоцитов (HGF) и нейрональной связностью. Только для лабораторных исследований.",
+  "igf-1-lr3-1mg":
+    "IGF-1 LR3 — длительно действующий аналог инсулиноподобного фактора роста-1. В лабораторных моделях изучают сигнализацию рецепторов IGF, пути клеточного роста и анаболические исследовательские протоколы. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -177,6 +181,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон Дигекса (Dihexa) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "Dihexa 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  if (product.id === "igf-1-lr3-1mg") {
+    return locale === "ru"
+      ? "Флакон IGF-1 LR3 1 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "IGF-1 LR3 1 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -426,6 +435,25 @@ export function getLocalizedDetailedBenefits(
         title: "Механизмы, связанные с HGF",
         description:
           "В экспериментальных работах изучают сигнализацию, связанную с фактором роста гепатоцитов, в нейрональных исследовательских протоколах.",
+      },
+    ]
+  }
+  if (product.id === "igf-1-lr3-1mg") {
+    return [
+      {
+        title: "Сигнализация рецепторов IGF",
+        description:
+          "В лабораторных работах изучают взаимодействие IGF-1 LR3 с путями рецепторов инсулиноподобного фактора роста.",
+      },
+      {
+        title: "Модели путей роста клеток",
+        description:
+          "Исследуют показатели пролиферации клеток и сигнализации роста в контролируемых лабораторных условиях.",
+      },
+      {
+        title: "Исследования анаболической сигнализации",
+        description:
+          "В экспериментальных протоколах используют аналоги IGF-1 для изучения путей, связанных с синтезом белка.",
       },
     ]
   }

@@ -27,6 +27,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "hgh-191aa-24iu",
   "pt-141-10mg",
   "dihexa-10mg",
+  "igf-1-lr3-1mg",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -92,6 +93,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "Dihexa 10 mg | Pure Amino Peptides",
     description:
       "Dihexa 10 mg research peptide information for laboratory use only. Synaptic and cognitive pathway research peptide.",
+  },
+  "igf-1-lr3-1mg": {
+    title: "IGF-1 LR3 1 mg | Pure Amino Peptides",
+    description:
+      "IGF-1 LR3 1 mg research peptide information for laboratory use only. Long-acting IGF-1 analog.",
   },
 }
 

@@ -100,6 +100,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Модели когнитивных путей",
     "Исследования, связанные с HGF",
   ],
+  "igf-1-lr3-1mg": [
+    "Исследования рецепторов IGF",
+    "Модели путей роста клеток",
+    "Исследования анаболической сигнализации",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {
