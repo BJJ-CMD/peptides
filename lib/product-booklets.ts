@@ -45,6 +45,18 @@ export const PRODUCT_BOOKLETS: ProductBookletEntry[] = [
       },
     },
   },
+  {
+    productId: "thymosin-alpha-10mg",
+    label: "Thymosin-Alpha",
+    assets: {
+      // Russian booklet only for now — EN action stays hidden until an EN asset is added.
+      ru: {
+        src: "/booklets/thymosin-alpha-ru.jpg",
+        downloadFilename: "Thymosin-Alpha-Product-Information-RU.jpg",
+        alt: "Буклет с информацией о продукте Thymosin-Alpha",
+      },
+    },
+  },
 ]
 
 export type ResolvedProductBooklet = {
