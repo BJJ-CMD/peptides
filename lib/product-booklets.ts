@@ -93,9 +93,6 @@ export function getProductBookletLabels(locale: Locale) {
         downloadHint: "Скачать буклет",
         empty: "Буклеты на этом языке пока не добавлены.",
         viewerTitle: "Информация о продукте",
-        viewerHint: "Ущипните или используйте кнопки, чтобы увеличить. Смахивайте, чтобы перемещать.",
-        zoomIn: "Увеличить",
-        zoomOut: "Уменьшить",
       }
     : {
         menu: "Product Information",
@@ -104,8 +101,5 @@ export function getProductBookletLabels(locale: Locale) {
         downloadHint: "Download booklet",
         empty: "No booklets are available in this language yet.",
         viewerTitle: "Product Information",
-        viewerHint: "Pinch or use the buttons to zoom. Swipe to pan around.",
-        zoomIn: "Zoom in",
-        zoomOut: "Zoom out",
       }
 }
