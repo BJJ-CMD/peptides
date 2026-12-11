@@ -16,6 +16,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "pt-141-10mg": "PT-141",
   "dihexa-10mg": "Дигекса (Dihexa)",
   "igf-1-lr3-1mg": "IGF-1 LR3",
+  "follistatin-1mg": "Фоллистатин (Follistatin)",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -33,6 +34,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "pt-141-10mg": "10 мг",
   "dihexa-10mg": "10 мг",
   "igf-1-lr3-1mg": "1 мг",
+  "follistatin-1mg": "1 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -74,6 +76,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Дигекса — исследовательский пептид, связанный с ангиотензином IV. В лабораторных моделях изучают синаптическую сигнализацию и когнитивные пути, а также механизмы, связанные с фактором роста гепатоцитов (HGF) и нейрональной связностью. Только для лабораторных исследований.",
   "igf-1-lr3-1mg":
     "IGF-1 LR3 — длительно действующий аналог инсулиноподобного фактора роста-1. В лабораторных моделях изучают сигнализацию рецепторов IGF, пути клеточного роста и анаболические исследовательские протоколы. Только для лабораторных исследований.",
+  "follistatin-1mg":
+    "Фоллистатин — гликопротеин, изучаемый в лабораторных моделях регуляции пути миостатина и мышечной сигнализации роста. Исследуют связывание фоллистатина с лигандами семейства трансформирующего фактора роста β. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -186,6 +190,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон IGF-1 LR3 1 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "IGF-1 LR3 1 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  if (product.id === "follistatin-1mg") {
+    return locale === "ru"
+      ? "Флакон Фоллистатин (Follistatin) 1 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "Follistatin 1 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -454,6 +463,25 @@ export function getLocalizedDetailedBenefits(
         title: "Исследования анаболической сигнализации",
         description:
           "В экспериментальных протоколах используют аналоги IGF-1 для изучения путей, связанных с синтезом белка.",
+      },
+    ]
+  }
+  if (product.id === "follistatin-1mg") {
+    return [
+      {
+        title: "Исследования пути миостатина",
+        description:
+          "В лабораторных работах изучают связь фоллистатина с миостатином и связанной сигнализацией факторов роста.",
+      },
+      {
+        title: "Модели мышечной сигнализации роста",
+        description:
+          "Исследуют показатели мышечных путей роста в контролируемых лабораторных условиях.",
+      },
+      {
+        title: "Связывание лигандов семейства TGF-β",
+        description:
+          "В экспериментальных моделях изучают связывание фоллистатина с лигандами семейства трансформирующего фактора роста β.",
       },
     ]
   }
