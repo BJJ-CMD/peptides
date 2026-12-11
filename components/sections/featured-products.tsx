@@ -10,6 +10,7 @@ import { FlaskConical } from "lucide-react"
 import { DisplayPrice } from "@/components/display-currency"
 import { ProductBookletAction } from "@/components/product-booklet-action"
 import { getBookletForProduct } from "@/lib/product-booklets"
+import { trackProductClick } from "@/lib/site-analytics"
 
 const products = [
   {
@@ -79,6 +80,14 @@ export function FeaturedProductsSection() {
         <div className="mt-8 grid grid-cols-1 gap-5 pr-1 sm:mt-10 sm:grid-cols-2 sm:gap-6 sm:pr-0 lg:grid-cols-3 lg:gap-8 lg:px-0 lg:pr-8 xl:grid-cols-3 xl:gap-10 xl:pr-10 2xl:grid-cols-4 2xl:gap-10 2xl:pr-12">
           {products.map((product) => {
             const hasBooklet = Boolean(getBookletForProduct(product.id, locale))
+            const onProductClick = () => {
+              trackProductClick({
+                productId: product.id,
+                productName: product.name,
+                language: locale,
+                source: "homepage",
+              })
+            }
 
             return (
               <div
@@ -95,7 +104,7 @@ export function FeaturedProductsSection() {
                 {/* Absolute so Open booklet never shifts the vial vs other cards */}
                 {hasBooklet ? (
                   <div className="pointer-events-none absolute left-3 top-3 z-[26] opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 max-md:pointer-events-auto max-md:opacity-100">
-                    <ProductBookletAction productId={product.id} reveal="always" size="sm" />
+                    <ProductBookletAction productId={product.id} source="homepage" reveal="always" size="sm" />
                   </div>
                 ) : null}
 
@@ -103,6 +112,7 @@ export function FeaturedProductsSection() {
                   <div className="relative flex h-[390px] items-center justify-center bg-secondary/50 p-6 sm:h-48 sm:p-4 lg:h-56 lg:p-6 xl:h-60">
                     <Link
                       href={`/product/${product.id}`}
+                      onClick={onProductClick}
                       className="absolute inset-0 z-0 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/30 focus-visible:ring-offset-2"
                     >
                       <Image
@@ -139,6 +149,7 @@ export function FeaturedProductsSection() {
 
                   <Link
                     href={`/product/${product.id}`}
+                    onClick={onProductClick}
                     className="relative z-0 flex flex-1 flex-col p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/30 focus-visible:ring-offset-2 sm:p-4 lg:p-5"
                   >
                     <h3 className="text-2xl font-semibold leading-tight text-foreground sm:text-lg lg:text-xl">
@@ -165,6 +176,7 @@ export function FeaturedProductsSection() {
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-stretch lg:gap-3">
                     <Link
                       href={`/product/${product.id}`}
+                      onClick={onProductClick}
                       className="text-2xl font-bold tabular-nums leading-none text-foreground transition-colors hover:text-[#14B8A6] sm:text-xl lg:text-2xl"
                     >
                       <DisplayPrice usd={product.price} />
@@ -174,7 +186,9 @@ export function FeaturedProductsSection() {
                       size="sm"
                       className="h-12 w-full px-6 text-base opacity-100 transition-opacity sm:h-9 sm:w-auto sm:px-3 sm:text-sm sm:opacity-0 sm:group-hover:opacity-100 lg:h-11 lg:w-full lg:px-4 lg:text-sm lg:opacity-100 lg:shadow-sm"
                     >
-                      <Link href={`/product/${product.id}`}>{readMoreLabel}</Link>
+                      <Link href={`/product/${product.id}`} onClick={onProductClick}>
+                        {readMoreLabel}
+                      </Link>
                     </Button>
                   </div>
                 </div>

@@ -14,6 +14,7 @@ import {
   type ResolvedProductBooklet,
 } from "@/lib/product-booklets"
 import { productHasCatalogImage } from "@/components/product-image-placeholder"
+import { trackBookletDownloadClick, trackProductClick } from "@/lib/site-analytics"
 
 function BookletRow({
   booklet,
@@ -21,14 +22,17 @@ function BookletRow({
   openLabel,
   downloadLabel,
   viewProductLabel,
+  language,
 }: {
   booklet: ResolvedProductBooklet
   product: Product | undefined
   openLabel: string
   downloadLabel: string
   viewProductLabel: string
+  language: "en" | "ru"
 }) {
   const { openBooklet } = useBookletViewer()
+  const productName = product?.name ?? booklet.label
 
   return (
     <article className="flex flex-col gap-4 rounded-2xl border border-gray-200/90 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:flex-row sm:items-center sm:gap-5 sm:p-5">
@@ -62,20 +66,43 @@ function BookletRow({
         <Button
           type="button"
           className="h-11 rounded-xl bg-[#14B8A6] text-white hover:bg-[#0f9f91]"
-          onClick={(event) => openBooklet(booklet, event.currentTarget)}
+          onClick={(event) =>
+            openBooklet(booklet, event.currentTarget, { source: "product_information" })
+          }
         >
           <BookOpen className="h-4 w-4" aria-hidden />
           {openLabel}
         </Button>
         <Button asChild variant="outline" className="h-11 rounded-xl border-gray-200">
-          <a href={booklet.asset.src} download={booklet.asset.downloadFilename}>
+          <a
+            href={booklet.asset.src}
+            download={booklet.asset.downloadFilename}
+            onClick={() => {
+              trackBookletDownloadClick({
+                productId: booklet.productId,
+                productName,
+                language,
+                source: "product_information",
+              })
+            }}
+          >
             <Download className="h-4 w-4" aria-hidden />
             {downloadLabel}
           </a>
         </Button>
         {product ? (
           <Button asChild variant="ghost" className="h-10 rounded-xl text-[#0d9488] hover:bg-[#14B8A6]/10 hover:text-[#0f766e]">
-            <Link href={`/product/${product.id}`}>
+            <Link
+              href={`/product/${product.id}`}
+              onClick={() => {
+                trackProductClick({
+                  productId: product.id,
+                  productName: product.name,
+                  language,
+                  source: "product_information",
+                })
+              }}
+            >
               <ExternalLink className="h-4 w-4" aria-hidden />
               {viewProductLabel}
             </Link>
@@ -139,6 +166,7 @@ export function ProductInformationPageClient() {
                   openLabel={copy.open}
                   downloadLabel={copy.download}
                   viewProductLabel={copy.viewProduct}
+                  language={locale}
                 />
               ))
             )}
