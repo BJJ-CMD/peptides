@@ -538,6 +538,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["bpc-157-10mg", "thymosin-alpha-10mg", "ghk-cu-10mg"],
   },
+  "testagen-20mg": {
+    id: "testagen-20mg",
+    name: "Testagen",
+    dosage: "20 mg",
+    // USD list price. AZN display uses the shared estimate (123 × 1.7 → ≈210 AZN).
+    price: 123,
+    image: "/testagen.jpg",
+    shortDescription:
+      "Testagen is a short research peptide from the Khavinson bioregulator series studied in experimental models of male reproductive tissue signaling. Laboratory work has examined how this peptide complex relates to testicular cell regulation and androgen-pathway research readouts. For laboratory research use only.",
+    benefits: ["Bioregulator Research", "Reproductive Tissue Models", "Endocrine Signaling"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Reproductive Tissue Models",
+        description:
+          "Preclinical research has examined Testagen in experimental systems used to study testicular cell signaling and tissue regulation.",
+      },
+      {
+        title: "Endocrine Pathway Readouts",
+        description:
+          "Laboratory studies explore how this peptide complex relates to androgen-associated signaling markers in controlled research models.",
+      },
+      {
+        title: "Bioregulator Peptide Research",
+        description:
+          "Testagen belongs to a class of short peptides investigated for tissue-specific regulatory signaling in experimental biology.",
+      },
+    ],
+    relatedProducts: ["epithalon-10mg", "thymosin-alpha-10mg", "cjc-1295-ipamorelin"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",

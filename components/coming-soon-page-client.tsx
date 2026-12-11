@@ -76,6 +76,7 @@ const inStockInMainShop = new Set([
   "cjc1295ipamorelin",
   "ipamorelin",
   "kpv",
+  "testagen",
   "glow",
   "epitalon",
   "epithalon",
