@@ -26,7 +26,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "hgh-frag-176-191-5mg": "5 мг",
   "p21-10mg": "10 мг",
   "cjc-1295-ipamorelin": "5 мг + 5 мг",
-  kpv: "",
+  kpv: "10 мг",
   "testagen-20mg": "20 мг",
   "klow-80mg": "80 мг",
   "kisspeptin-10mg": "10 мг",
@@ -153,8 +153,8 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
   }
   if (product.id === "kpv") {
     return locale === "ru"
-      ? "Флакон KPV, Pure Amino Peptides, только для лабораторных исследований"
-      : "KPV research peptide vial, Pure Amino Peptides, for laboratory use only"
+      ? "Флакон KPV 10 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "KPV 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   if (product.id === "testagen-20mg") {
     return locale === "ru"

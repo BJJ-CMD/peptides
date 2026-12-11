@@ -62,8 +62,8 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
       "CJC-1295 + Ipamorelin research peptide blend information for laboratory use only.",
   },
   kpv: {
-    title: "KPV | Pure Amino Peptides",
-    description: "KPV research peptide information for laboratory use only. α-MSH C-terminal tripeptide.",
+    title: "KPV 10 mg | Pure Amino Peptides",
+    description: "KPV 10 mg research peptide information for laboratory use only. α-MSH C-terminal tripeptide.",
   },
   "testagen-20mg": {
     title: "Testagen 20 mg | Pure Amino Peptides",
