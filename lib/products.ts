@@ -620,6 +620,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["testagen-20mg", "cjc-1295-ipamorelin", "vip-10mg"],
   },
+  "hgh-191aa-24iu": {
+    id: "hgh-191aa-24iu",
+    name: "HGH 191AA",
+    dosage: "24 IU",
+    // USD list price. AZN display uses the shared estimate (88 × 1.7 → ≈150 AZN).
+    price: 88,
+    image: "/hgh-191aa.jpg",
+    shortDescription:
+      "HGH 191AA is a recombinant 191-amino-acid growth hormone sequence studied in laboratory models of GH-receptor signaling, IGF-1 pathway activity, and endocrine research workflows. For laboratory research use only.",
+    benefits: ["GH Receptor Research", "IGF-1 Pathway Models", "Endocrine Signaling"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "GH Receptor Signaling",
+        description:
+          "Laboratory studies examine how the 191-amino-acid growth hormone sequence interacts with growth hormone receptor pathways in experimental systems.",
+      },
+      {
+        title: "IGF-1 Pathway Models",
+        description:
+          "Research explores downstream IGF-1–related signaling readouts in controlled endocrine research models.",
+      },
+      {
+        title: "Endocrine Research Workflows",
+        description:
+          "Used in laboratory protocols that study growth-hormone axis signaling under defined experimental conditions.",
+      },
+    ],
+    relatedProducts: ["cjc-1295-ipamorelin", "tesamorelin-10mg", "hgh-frag-176-191-5mg"],
+  },
   "klow-80mg": {
     id: "klow-80mg",
     name: "KLOW",

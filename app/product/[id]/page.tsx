@@ -24,6 +24,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "testagen-20mg",
   "klow-80mg",
   "kisspeptin-10mg",
+  "hgh-191aa-24iu",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -74,6 +75,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "Kisspeptin 10 mg | Pure Amino Peptides",
     description:
       "Kisspeptin 10 mg research peptide information for laboratory use only. GnRH pathway research peptide.",
+  },
+  "hgh-191aa-24iu": {
+    title: "HGH 191AA 24 IU | Pure Amino Peptides",
+    description:
+      "HGH 191AA 24 IU research peptide information for laboratory use only. 191-amino-acid growth hormone sequence.",
   },
 }
 

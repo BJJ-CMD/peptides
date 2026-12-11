@@ -12,6 +12,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "testagen-20mg": "Тестаген (Testagen)",
   "klow-80mg": "KLOW",
   "kisspeptin-10mg": "Кисспептин (Kisspeptin)",
+  "hgh-191aa-24iu": "HGH 191AA",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -25,6 +26,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "testagen-20mg": "20 мг",
   "klow-80mg": "80 мг",
   "kisspeptin-10mg": "10 мг",
+  "hgh-191aa-24iu": "24 МЕ",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -58,6 +60,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "KLOW — многокомпонентная исследовательская смесь: BPC-157 (10 мг), TB-500 (10 мг), GHK-Cu (50 мг) и KPV (10 мг). В лабораторных протоколах эти компоненты изучают совместно в контексте сигнализации восстановления тканей, медных пептидных путей кожи и воспалительных ответов. Только для лабораторных исследований.",
   "kisspeptin-10mg":
     "Кисспептин — нейропептид, изучаемый в лабораторных моделях репродуктивной эндокринной сигнализации. Исследуют связь кисспептина с активностью пути GnRH и регуляцией высвобождения гонадотропинов. Только для лабораторных исследований.",
+  "hgh-191aa-24iu":
+    "HGH 191AA — рекомбинантная последовательность гормона роста из 191 аминокислоты. В лабораторных моделях изучают сигнализацию рецепторов GH, активность пути IGF-1 и эндокринные исследовательские протоколы. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -150,6 +154,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон Кисспептин (Kisspeptin) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "Kisspeptin 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  if (product.id === "hgh-191aa-24iu") {
+    return locale === "ru"
+      ? "Флакон HGH 191AA 24 МЕ, Pure Amino Peptides, только для лабораторных исследований"
+      : "HGH 191AA 24 IU research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -342,6 +351,25 @@ export function getLocalizedDetailedBenefits(
         title: "Биология нейропептидов",
         description:
           "Пептиды кисспептина изучают в нейроэндокринных исследовательских протоколах, связанных с рецепторной сигнализацией.",
+      },
+    ]
+  }
+  if (product.id === "hgh-191aa-24iu") {
+    return [
+      {
+        title: "Сигнализация рецепторов GH",
+        description:
+          "В лабораторных работах изучают взаимодействие последовательности гормона роста из 191 аминокислоты с путями рецепторов гормона роста.",
+      },
+      {
+        title: "Модели пути IGF-1",
+        description:
+          "Исследуют нижележащие показатели сигнализации, связанные с IGF-1, в контролируемых эндокринных моделях.",
+      },
+      {
+        title: "Эндокринные исследовательские протоколы",
+        description:
+          "Применяют в лабораторных протоколах изучения сигнализации оси гормона роста в заданных экспериментальных условиях.",
       },
     ]
   }
