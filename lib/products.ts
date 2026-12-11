@@ -661,6 +661,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["cjc-1295-ipamorelin", "tesamorelin-10mg", "hgh-frag-176-191-5mg"],
   },
+  "pt-141-10mg": {
+    id: "pt-141-10mg",
+    name: "PT-141",
+    dosage: "10 mg",
+    // USD list price. AZN display uses the shared estimate (58.82 × 1.7 → ≈100 AZN).
+    price: 58.82,
+    image: "/pt-141.jpg",
+    shortDescription:
+      "PT-141 (bremelanotide) is a melanocortin receptor agonist peptide studied in laboratory models of melanocortin pathway signaling. Research examines central receptor activity linked to arousal and autonomic response pathways. For laboratory research use only.",
+    benefits: ["Melanocortin Receptor Research", "CNS Pathway Models", "Autonomic Signaling"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Melanocortin Receptor Signaling",
+        description:
+          "Laboratory studies examine how PT-141 interacts with melanocortin receptors in experimental systems.",
+      },
+      {
+        title: "Central Pathway Models",
+        description:
+          "Research explores central nervous system signaling linked to melanocortin pathway activation.",
+      },
+      {
+        title: "Autonomic Response Research",
+        description:
+          "Experimental work assesses autonomic and related physiological readouts under controlled research conditions.",
+      },
+    ],
+    relatedProducts: ["melanotan-2-10mg", "kisspeptin-10mg", "kpv"],
+  },
   "klow-80mg": {
     id: "klow-80mg",
     name: "KLOW",

@@ -13,6 +13,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "klow-80mg": "KLOW",
   "kisspeptin-10mg": "Кисспептин (Kisspeptin)",
   "hgh-191aa-24iu": "HGH 191AA",
+  "pt-141-10mg": "PT-141",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -27,6 +28,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "klow-80mg": "80 мг",
   "kisspeptin-10mg": "10 мг",
   "hgh-191aa-24iu": "24 МЕ",
+  "pt-141-10mg": "10 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -62,6 +64,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Кисспептин — нейропептид, изучаемый в лабораторных моделях репродуктивной эндокринной сигнализации. Исследуют связь кисспептина с активностью пути GnRH и регуляцией высвобождения гонадотропинов. Только для лабораторных исследований.",
   "hgh-191aa-24iu":
     "HGH 191AA — рекомбинантная последовательность гормона роста из 191 аминокислоты. В лабораторных моделях изучают сигнализацию рецепторов GH, активность пути IGF-1 и эндокринные исследовательские протоколы. Только для лабораторных исследований.",
+  "pt-141-10mg":
+    "PT-141 (бремеланотид) — пептид-агонист рецепторов меланокортина. В лабораторных моделях изучают центральную рецепторную активность, связанную с путями возбуждения и автономными ответами. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -159,6 +163,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон HGH 191AA 24 МЕ, Pure Amino Peptides, только для лабораторных исследований"
       : "HGH 191AA 24 IU research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  if (product.id === "pt-141-10mg") {
+    return locale === "ru"
+      ? "Флакон PT-141 10 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "PT-141 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -370,6 +379,25 @@ export function getLocalizedDetailedBenefits(
         title: "Эндокринные исследовательские протоколы",
         description:
           "Применяют в лабораторных протоколах изучения сигнализации оси гормона роста в заданных экспериментальных условиях.",
+      },
+    ]
+  }
+  if (product.id === "pt-141-10mg") {
+    return [
+      {
+        title: "Сигнализация рецепторов меланокортина",
+        description:
+          "В лабораторных работах изучают взаимодействие PT-141 с рецепторами меланокортина в экспериментальных системах.",
+      },
+      {
+        title: "Модели центральных путей",
+        description:
+          "Исследуют сигнализацию ЦНС, связанную с активацией меланокортинового пути.",
+      },
+      {
+        title: "Исследования автономных ответов",
+        description:
+          "В экспериментальных работах оценивают автономные и связанные физиологические показатели в контролируемых условиях.",
       },
     ]
   }

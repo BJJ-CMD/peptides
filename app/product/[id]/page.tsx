@@ -25,6 +25,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "klow-80mg",
   "kisspeptin-10mg",
   "hgh-191aa-24iu",
+  "pt-141-10mg",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -80,6 +81,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "HGH 191AA 24 IU | Pure Amino Peptides",
     description:
       "HGH 191AA 24 IU research peptide information for laboratory use only. 191-amino-acid growth hormone sequence.",
+  },
+  "pt-141-10mg": {
+    title: "PT-141 10 mg | Pure Amino Peptides",
+    description:
+      "PT-141 10 mg research peptide information for laboratory use only. Melanocortin receptor agonist peptide.",
   },
 }
 
