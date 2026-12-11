@@ -21,7 +21,14 @@ interface ProductPurchasePanelProps {
 type DosageOption = { dosage: string; price: number }
 
 const DOSAGE_OPTIONS_BY_PRODUCT: Record<string, DosageOption[]> = {
-  "retatrutide-20mg": [{ dosage: "20 mg", price: 210.99 }],
+  // AZN targets: 20→350, 30→400, 40→450, 50→500, 60→550
+  "retatrutide-20mg": [
+    { dosage: "20 mg", price: 205.88 },
+    { dosage: "30 mg", price: 235 },
+    { dosage: "40 mg", price: 264.7 },
+    { dosage: "50 mg", price: 294 },
+    { dosage: "60 mg", price: 323 },
+  ],
   tirzepatide: [
     { dosage: "40 mg", price: 148 },
     { dosage: "50 mg", price: 177 },

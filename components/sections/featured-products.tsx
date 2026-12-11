@@ -15,8 +15,8 @@ const products = [
   {
     id: "retatrutide-20mg",
     name: "Retatrutide",
-    dosage: "20 mg",
-    price: 210.99,
+    dosage: "20 / 30 / 40 / 50 / 60 mg",
+    price: 205.88,
     image: "/retatrutide.png",
     benefits: ["GLP-1 / GIP / Glucagon", "Fat Loss", "Appetite Control"],
   },
