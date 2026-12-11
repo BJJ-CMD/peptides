@@ -702,6 +702,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["melanotan-2-10mg", "kisspeptin-10mg", "kpv"],
   },
+  "dihexa-10mg": {
+    id: "dihexa-10mg",
+    name: "Dihexa",
+    dosage: "10 mg",
+    // USD list price. AZN display uses the shared estimate (88 × 1.7 → ≈150 AZN).
+    price: 88,
+    image: "/dihexa.jpg",
+    shortDescription:
+      "Dihexa is an angiotensin IV–related research peptide studied in laboratory models of synaptic signaling and cognitive pathway research. Experimental work examines hepatocyte growth factor (HGF)–associated mechanisms linked to neuronal connectivity. For laboratory research use only.",
+    benefits: ["Synaptic Signaling Research", "Cognitive Pathway Models", "HGF-Associated Research"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Synaptic Signaling",
+        description:
+          "Laboratory studies examine how Dihexa relates to synaptic signaling and neuronal connectivity markers in experimental systems.",
+      },
+      {
+        title: "Cognitive Pathway Models",
+        description:
+          "Research explores Dihexa in controlled models used to study learning- and memory-related pathway readouts.",
+      },
+      {
+        title: "HGF-Associated Mechanisms",
+        description:
+          "Experimental work investigates hepatocyte growth factor–linked signaling relevant to neuronal research workflows.",
+      },
+    ],
+    relatedProducts: ["p21-10mg", "nad-plus-10mg", "ss-31-10mg"],
+  },
   "klow-80mg": {
     id: "klow-80mg",
     name: "KLOW",
