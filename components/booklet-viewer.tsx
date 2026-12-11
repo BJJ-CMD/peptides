@@ -89,10 +89,10 @@ export function BookletViewerProvider({ children }: { children: ReactNode }) {
             aria-modal="true"
             aria-labelledby={titleId}
             className={cn(
-              "relative z-10 flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl",
+              "relative z-10 flex h-full max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl",
             )}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 sm:px-5">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <p id={titleId} className="truncate text-sm font-semibold text-slate-900 sm:text-base">
                   {labels.viewerTitle}: {booklet.label}
@@ -108,12 +108,12 @@ export function BookletViewerProvider({ children }: { children: ReactNode }) {
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#F8FAFA]">
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#F8FAFA] p-2 sm:p-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- booklet assets are large locale posters */}
               <img
                 src={booklet.asset.src}
                 alt={booklet.asset.alt}
-                className="mx-auto block h-auto w-full max-w-full"
+                className="mx-auto block h-auto max-h-full w-auto max-w-full object-contain"
               />
             </div>
           </div>
