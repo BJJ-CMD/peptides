@@ -80,6 +80,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования восстановления тканей",
     "Исследования кожных путей",
   ],
+  "kisspeptin-10mg": [
+    "Исследования нейропептидов",
+    "Модели пути GnRH",
+    "Репродуктивная эндокринная сигнализация",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

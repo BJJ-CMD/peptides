@@ -579,6 +579,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["epithalon-10mg", "thymosin-alpha-10mg", "cjc-1295-ipamorelin"],
   },
+  "kisspeptin-10mg": {
+    id: "kisspeptin-10mg",
+    name: "Kisspeptin",
+    dosage: "10 mg",
+    // USD list price. AZN display uses the shared estimate (88 × 1.7 → ≈150 AZN).
+    price: 88,
+    image: "/kisspeptin.jpg",
+    shortDescription:
+      "Kisspeptin is a neuropeptide studied in laboratory models of reproductive endocrine signaling. Research examines how kisspeptin relates to GnRH pathway activity and upstream control of gonadotropin release. For laboratory research use only.",
+    benefits: ["Neuropeptide Research", "GnRH Pathway Models", "Reproductive Endocrine Signaling"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "GnRH Pathway Signaling",
+        description:
+          "Laboratory studies examine how kisspeptin relates to gonadotropin-releasing hormone pathway activity in experimental systems.",
+      },
+      {
+        title: "Reproductive Endocrine Models",
+        description:
+          "Research explores kisspeptin as an upstream signal in controlled models of reproductive hormone regulation.",
+      },
+      {
+        title: "Neuropeptide Biology",
+        description:
+          "Kisspeptin peptides are investigated for receptor-mediated signaling in neuroendocrine research workflows.",
+      },
+    ],
+    relatedProducts: ["testagen-20mg", "cjc-1295-ipamorelin", "vip-10mg"],
+  },
   "klow-80mg": {
     id: "klow-80mg",
     name: "KLOW",

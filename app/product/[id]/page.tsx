@@ -23,6 +23,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "kpv",
   "testagen-20mg",
   "klow-80mg",
+  "kisspeptin-10mg",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -68,6 +69,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "KLOW 80 mg | Pure Amino Peptides",
     description:
       "KLOW 80 mg research peptide blend information for laboratory use only. BPC-157, TB-500, GHK-Cu, and KPV.",
+  },
+  "kisspeptin-10mg": {
+    title: "Kisspeptin 10 mg | Pure Amino Peptides",
+    description:
+      "Kisspeptin 10 mg research peptide information for laboratory use only. GnRH pathway research peptide.",
   },
 }
 

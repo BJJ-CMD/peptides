@@ -53,6 +53,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "thymosin-alpha-10mg": ["general-health", "performance"],
   kpv: ["general-health", "performance"],
   "testagen-20mg": ["anti-aging", "general-health"],
+  "kisspeptin-10mg": ["general-health", "anti-aging"],
 
   // GH-axis research
   "cjc-1295-ipamorelin": ["muscle", "anti-aging", "performance"],

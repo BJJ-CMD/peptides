@@ -78,6 +78,8 @@ const inStockInMainShop = new Set([
   "kpv",
   "testagen",
   "klow",
+  "kisspeptin",
+  "kisspeptin10",
   "glow",
   "epitalon",
   "epithalon",
