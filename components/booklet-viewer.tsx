@@ -254,7 +254,7 @@ function BookletZoomStage({
     <div className="relative flex min-h-0 flex-1 flex-col">
       <div
         ref={viewportRef}
-        className="relative min-h-0 flex-1 touch-none overflow-hidden bg-[#0B1220]"
+        className="relative min-h-0 flex-1 touch-none overflow-hidden bg-[#F8FAFA]"
         onWheel={onWheel}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -275,7 +275,7 @@ function BookletZoomStage({
               }
               applyTransform(transformRef.current)
             }}
-            className="max-h-full max-w-full select-none object-contain"
+            className="max-h-full max-w-full select-none rounded-lg object-contain shadow-sm"
             style={{
               transform: `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${transform.scale})`,
               transformOrigin: "center center",
@@ -287,18 +287,18 @@ function BookletZoomStage({
       </div>
 
       <div className="pointer-events-none absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
-        <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/80 p-1 shadow-lg backdrop-blur-sm">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-gray-200 bg-white p-1 shadow-md">
           <button
             ref={zoomOutRef}
             type="button"
             onClick={() => zoomBy(-ZOOM_STEP)}
             disabled={transform.scale <= MIN_SCALE}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition enabled:hover:bg-white/10 disabled:opacity-35"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition enabled:hover:bg-gray-50 enabled:hover:text-[#0d9488] disabled:opacity-35"
             aria-label={zoomOutLabel}
           >
-            <Minus className="h-5 w-5" aria-hidden />
+            <Minus className="h-4 w-4" aria-hidden />
           </button>
-          <span className="min-w-[3.25rem] text-center text-xs font-semibold tabular-nums text-white/90">
+          <span className="min-w-[3rem] text-center text-xs font-semibold tabular-nums text-slate-700">
             {Math.round(transform.scale * 100)}%
           </span>
           <button
@@ -306,10 +306,10 @@ function BookletZoomStage({
             type="button"
             onClick={() => zoomBy(ZOOM_STEP)}
             disabled={transform.scale >= MAX_SCALE}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition enabled:hover:bg-white/10 disabled:opacity-35"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition enabled:hover:bg-gray-50 enabled:hover:text-[#0d9488] disabled:opacity-35"
             aria-label={zoomInLabel}
           >
-            <Plus className="h-5 w-5" aria-hidden />
+            <Plus className="h-4 w-4" aria-hidden />
           </button>
         </div>
       </div>
@@ -376,10 +376,13 @@ export function BookletViewerProvider({ children }: { children: ReactNode }) {
     <BookletViewerContext.Provider value={{ openBooklet, closeBooklet }}>
       {children}
       {booklet ? (
-        <div className="fixed inset-0 z-[120] flex items-stretch justify-center" role="presentation">
+        <div
+          className="fixed inset-0 z-[120] flex items-stretch justify-center p-0 sm:p-4 md:p-6"
+          role="presentation"
+        >
           <button
             type="button"
-            className="absolute inset-0 bg-slate-950/80"
+            className="absolute inset-0 bg-slate-950/65 backdrop-blur-[2px]"
             aria-label={labels.closeBooklet}
             onClick={closeBooklet}
           />
@@ -387,20 +390,22 @@ export function BookletViewerProvider({ children }: { children: ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className={cn("relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B1220]")}
+            className={cn(
+              "relative z-10 flex h-[100dvh] w-full max-w-none flex-col overflow-hidden bg-white shadow-2xl",
+              "sm:h-[calc(100dvh-2rem)] sm:rounded-2xl sm:border sm:border-gray-200/80 md:h-[calc(100dvh-3rem)]",
+            )}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-slate-950/70 px-3 py-2.5 backdrop-blur-sm sm:px-5">
+            <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 sm:px-5">
               <div className="min-w-0">
-                <p id={titleId} className="truncate text-sm font-semibold text-white sm:text-base">
+                <p id={titleId} className="truncate text-sm font-semibold text-slate-900 sm:text-base">
                   {labels.viewerTitle}: {booklet.label}
                 </p>
-                <p className="truncate text-[11px] text-white/55 sm:text-xs">{labels.viewerHint}</p>
               </div>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeBooklet}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/40"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-slate-600 transition-colors hover:border-[#14B8A6]/35 hover:text-[#0d9488] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/40"
                 aria-label={labels.closeBooklet}
               >
                 <X className="h-5 w-5" aria-hidden />
