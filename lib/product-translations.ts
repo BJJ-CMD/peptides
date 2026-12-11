@@ -11,6 +11,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   kpv: "KPV",
   "testagen-20mg": "Тестаген (Testagen)",
   "klow-80mg": "KLOW",
+  "kisspeptin-10mg": "Кисспептин (Kisspeptin)",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -23,6 +24,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   kpv: "",
   "testagen-20mg": "20 мг",
   "klow-80mg": "80 мг",
+  "kisspeptin-10mg": "10 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -54,6 +56,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Тестаген — короткий исследовательский пептид из серии биорегуляторов Хавинсона. В экспериментальных моделях его изучают в контексте сигнализации тканей мужской репродуктивной системы, регуляции клеток семенников и андрогенных путей. Только для лабораторных исследований.",
   "klow-80mg":
     "KLOW — многокомпонентная исследовательская смесь: BPC-157 (10 мг), TB-500 (10 мг), GHK-Cu (50 мг) и KPV (10 мг). В лабораторных протоколах эти компоненты изучают совместно в контексте сигнализации восстановления тканей, медных пептидных путей кожи и воспалительных ответов. Только для лабораторных исследований.",
+  "kisspeptin-10mg":
+    "Кисспептин — нейропептид, изучаемый в лабораторных моделях репродуктивной эндокринной сигнализации. Исследуют связь кисспептина с активностью пути GnRH и регуляцией высвобождения гонадотропинов. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -141,6 +145,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон KLOW 80 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "KLOW 80 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  if (product.id === "kisspeptin-10mg") {
+    return locale === "ru"
+      ? "Флакон Кисспептин (Kisspeptin) 10 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "Kisspeptin 10 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -314,6 +323,25 @@ export function getLocalizedDetailedBenefits(
         title: "Модели воспалительного ответа",
         description:
           "KPV изучали в эпителиальных и иммунных клеточных системах для оценки хемокинов и воспалительной сигнализации.",
+      },
+    ]
+  }
+  if (product.id === "kisspeptin-10mg") {
+    return [
+      {
+        title: "Сигнализация пути GnRH",
+        description:
+          "В лабораторных работах изучают связь кисспептина с активностью пути гонадотропин-рилизинг-гормона в экспериментальных системах.",
+      },
+      {
+        title: "Репродуктивные эндокринные модели",
+        description:
+          "Исследуют кисспептин как вышестоящий сигнал в контролируемых моделях регуляции репродуктивных гормонов.",
+      },
+      {
+        title: "Биология нейропептидов",
+        description:
+          "Пептиды кисспептина изучают в нейроэндокринных исследовательских протоколах, связанных с рецепторной сигнализацией.",
       },
     ]
   }
