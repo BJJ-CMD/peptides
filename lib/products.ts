@@ -784,6 +784,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["hgh-191aa-24iu", "cjc-1295-ipamorelin", "tesamorelin-10mg"],
   },
+  "follistatin-1mg": {
+    id: "follistatin-1mg",
+    name: "Follistatin",
+    dosage: "1 mg",
+    // USD list price. AZN display uses the shared estimate (235 × 1.7 → ≈400 AZN).
+    price: 235,
+    image: "/follistatin.jpg",
+    shortDescription:
+      "Follistatin is a glycoprotein studied in laboratory models of myostatin-pathway regulation and muscle-related growth signaling. Research examines how follistatin binds transforming growth factor–β family ligands in experimental systems. For laboratory research use only.",
+    benefits: ["Myostatin Pathway Research", "Muscle Growth Signaling Models", "TGF-β Ligand Binding"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "Myostatin Pathway Research",
+        description:
+          "Laboratory studies examine how follistatin relates to myostatin and related growth-factor signaling in experimental systems.",
+      },
+      {
+        title: "Muscle Growth Signaling Models",
+        description:
+          "Research explores muscle-related growth pathway readouts under controlled laboratory conditions.",
+      },
+      {
+        title: "TGF-β Family Ligand Binding",
+        description:
+          "Experimental work investigates follistatin binding to transforming growth factor–β family ligands in research models.",
+      },
+    ],
+    relatedProducts: ["igf-1-lr3-1mg", "cjc-1295-ipamorelin", "hgh-191aa-24iu"],
+  },
   "klow-80mg": {
     id: "klow-80mg",
     name: "KLOW",

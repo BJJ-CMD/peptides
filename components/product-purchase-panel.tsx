@@ -105,6 +105,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Модели путей роста клеток",
     "Исследования анаболической сигнализации",
   ],
+  "follistatin-1mg": [
+    "Исследования пути миостатина",
+    "Модели мышечной сигнализации роста",
+    "Связывание лигандов TGF-β",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

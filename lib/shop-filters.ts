@@ -58,6 +58,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "pt-141-10mg": ["general-health"],
   "dihexa-10mg": ["cognitive", "anti-aging"],
   "igf-1-lr3-1mg": ["muscle", "performance", "anti-aging"],
+  "follistatin-1mg": ["muscle", "performance"],
 
   // GH-axis research
   "cjc-1295-ipamorelin": ["muscle", "anti-aging", "performance"],
