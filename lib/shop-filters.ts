@@ -55,6 +55,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
   "testagen-20mg": ["anti-aging", "general-health"],
   "kisspeptin-10mg": ["general-health", "anti-aging"],
   "hgh-191aa-24iu": ["muscle", "anti-aging", "performance"],
+  "pt-141-10mg": ["general-health"],
 
   // GH-axis research
   "cjc-1295-ipamorelin": ["muscle", "anti-aging", "performance"],

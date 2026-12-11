@@ -81,6 +81,7 @@ const inStockInMainShop = new Set([
   "kisspeptin",
   "kisspeptin10",
   "hgh191aa",
+  "pt141",
   "glow",
   "epitalon",
   "epithalon",

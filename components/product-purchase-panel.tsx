@@ -90,6 +90,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Модели пути IGF-1",
     "Эндокринная сигнализация",
   ],
+  "pt-141-10mg": [
+    "Исследования рецепторов меланокортина",
+    "Модели ЦНС-путей",
+    "Автономная сигнализация",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {
