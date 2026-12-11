@@ -77,6 +77,7 @@ const inStockInMainShop = new Set([
   "ipamorelin",
   "kpv",
   "testagen",
+  "klow",
   "glow",
   "epitalon",
   "epithalon",
