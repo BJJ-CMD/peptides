@@ -18,6 +18,10 @@ import { LanguageSwitcher } from "@/components/language-switcher"
 import { useLanguage } from "@/components/language-provider"
 import { BrandLogo } from "@/components/brand-logo"
 import { HeaderSearchSheet } from "@/components/header-search-sheet"
+import {
+  ProductInformationNavDesktop,
+  ProductInformationNavMobile,
+} from "@/components/product-information-nav"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -102,6 +106,7 @@ export function Header() {
               {t[item.key as keyof typeof t]}
             </Link>
           ))}
+          <ProductInformationNavDesktop />
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
@@ -169,7 +174,7 @@ export function Header() {
                 <p className="mt-1 text-xs leading-relaxed text-slate-500">{t.tagline}</p>
               </div>
 
-              <nav className="flex flex-1 flex-col gap-1 px-3 py-4" aria-label="Mobile">
+              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4" aria-label="Mobile">
                 {navigation.map((item) => {
                   const active = pathname === item.href
                   const Icon = item.icon
@@ -197,6 +202,7 @@ export function Header() {
                     </Link>
                   )
                 })}
+                <ProductInformationNavMobile onNavigate={() => setIsOpen(false)} />
               </nav>
 
               <div className="mt-auto border-t border-gray-100 px-5 py-4">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { cookies, headers } from "next/headers"
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { BookletViewerProvider } from '@/components/booklet-viewer'
 import { CartRequestProvider } from '@/components/cart-request-provider'
 import { ConsentGate } from '@/components/consent-gate'
 import { Header } from '@/components/header'
@@ -81,10 +82,12 @@ export default async function RootLayout({
         <LanguageProvider initialLocale={locale}>
           <ConsentGate>
             <CartRequestProvider>
-              <CurrencyProvider initialCurrency={currency}>
-                <Header />
-                {children}
-              </CurrencyProvider>
+              <BookletViewerProvider>
+                <CurrencyProvider initialCurrency={currency}>
+                  <Header />
+                  {children}
+                </CurrencyProvider>
+              </BookletViewerProvider>
             </CartRequestProvider>
           </ConsentGate>
         </LanguageProvider>

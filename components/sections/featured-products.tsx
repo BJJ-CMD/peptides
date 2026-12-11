@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { useLanguage } from "@/components/language-provider"
 import { FlaskConical } from "lucide-react"
 import { DisplayPrice } from "@/components/display-currency"
+import { ProductBookletAction } from "@/components/product-booklet-action"
 
 const products = [
   {
@@ -79,20 +80,31 @@ export function FeaturedProductsSection() {
                 </Badge>
               </div>
 
-              <Link href={`/product/${product.id}`} className="flex min-h-0 flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/30 focus-visible:ring-offset-2">
+              <div className="flex min-h-0 flex-1 flex-col">
                 {/* Product Image */}
                 <div className="relative flex h-[390px] items-center justify-center overflow-hidden bg-secondary/50 p-6 sm:h-48 sm:p-4 lg:h-56 lg:p-6 xl:h-60">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={120}
-                    height={180}
-                    className="h-full w-auto scale-[1.04] object-contain transition-transform group-hover:scale-[1.06] sm:scale-100 sm:group-hover:scale-105 lg:scale-100 lg:group-hover:scale-[1.04]"
-                  />
+                  <Link
+                    href={`/product/${product.id}`}
+                    className="absolute inset-0 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/30 focus-visible:ring-offset-2"
+                  >
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={120}
+                      height={180}
+                      className="h-full w-auto scale-[1.04] object-contain transition-transform group-hover:scale-[1.06] sm:scale-100 sm:group-hover:scale-105 lg:scale-100 lg:group-hover:scale-[1.04]"
+                    />
+                  </Link>
+                  <div className="absolute bottom-3 left-3 z-[26]">
+                    <ProductBookletAction productId={product.id} />
+                  </div>
                 </div>
 
                 {/* Product Info */}
-                <div className="relative flex flex-1 flex-col p-5 sm:p-4 lg:p-5">
+                <Link
+                  href={`/product/${product.id}`}
+                  className="relative flex flex-1 flex-col p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/30 focus-visible:ring-offset-2 sm:p-4 lg:p-5"
+                >
                   <h3 className="text-2xl font-semibold leading-tight text-foreground sm:text-lg lg:text-xl">
                     {product.name}
                   </h3>
@@ -111,8 +123,8 @@ export function FeaturedProductsSection() {
                       </span>
                     ))}
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </div>
 
               {/* Desktop (lg+): highlights fly out to the RIGHT so they never cover Add to Cart */}
               <div
