@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label"
 import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/product-image-placeholder"
 import { DisplayPrice } from "@/components/display-currency"
 import { ProductBookletAction } from "@/components/product-booklet-action"
+import { getBookletForProduct } from "@/lib/product-booklets"
 import { productMatchesSearchQuery, suggestPeptidesForQuery } from "@/lib/peptide-search"
 import {
   getLocalizedPeptideDosage,
@@ -429,14 +430,16 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
             </div>
           )}
         </Link>
-        <span className="pointer-events-none absolute left-2 top-2 z-[1] rounded-md border border-[#14B8A6]/25 bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#0d9488] backdrop-blur-sm sm:text-[10px]">
+        <span className="pointer-events-none absolute right-2 top-2 z-[1] rounded-md border border-[#14B8A6]/25 bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#0d9488] backdrop-blur-sm sm:text-[10px]">
           {t.researchOnly}
         </span>
-        <div className="absolute bottom-2 left-2 z-[2]">
-          <ProductBookletAction productId={product.id} size="sm" />
-        </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-3.5">
+        {getBookletForProduct(product.id, locale) ? (
+          <div>
+            <ProductBookletAction productId={product.id} size="sm" />
+          </div>
+        ) : null}
         <h2 className="line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-tight text-slate-900 sm:min-h-0 sm:text-sm">
           <Link href={`/product/${product.id}`} className="hover:text-[#14B8A6]">
             {name}
