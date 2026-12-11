@@ -95,6 +95,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Модели ЦНС-путей",
     "Автономная сигнализация",
   ],
+  "dihexa-10mg": [
+    "Исследования синаптической сигнализации",
+    "Модели когнитивных путей",
+    "Исследования, связанные с HGF",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

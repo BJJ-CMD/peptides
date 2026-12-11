@@ -26,6 +26,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "kisspeptin-10mg",
   "hgh-191aa-24iu",
   "pt-141-10mg",
+  "dihexa-10mg",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -86,6 +87,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "PT-141 10 mg | Pure Amino Peptides",
     description:
       "PT-141 10 mg research peptide information for laboratory use only. Melanocortin receptor agonist peptide.",
+  },
+  "dihexa-10mg": {
+    title: "Dihexa 10 mg | Pure Amino Peptides",
+    description:
+      "Dihexa 10 mg research peptide information for laboratory use only. Synaptic and cognitive pathway research peptide.",
   },
 }
 
