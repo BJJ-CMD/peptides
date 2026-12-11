@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import {
+  BookOpen,
   FileText,
   Home,
   Info,
@@ -18,10 +19,6 @@ import { LanguageSwitcher } from "@/components/language-switcher"
 import { useLanguage } from "@/components/language-provider"
 import { BrandLogo } from "@/components/brand-logo"
 import { HeaderSearchSheet } from "@/components/header-search-sheet"
-import {
-  ProductInformationNavDesktop,
-  ProductInformationNavMobile,
-} from "@/components/product-information-nav"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -33,6 +30,7 @@ import {
 const navigation: { key: string; href: string; icon: LucideIcon }[] = [
   { key: "home", href: "/", icon: Home },
   { key: "products", href: "/products", icon: Package },
+  { key: "productInformation", href: "/product-information", icon: BookOpen },
   { key: "labReports", href: "/lab-reports", icon: FileText },
   { key: "aboutUs", href: "/about", icon: Info },
   { key: "contact", href: "/contact", icon: Mail },
@@ -48,6 +46,7 @@ export function Header() {
     ? {
         home: "Главная",
         products: "Продукты",
+        productInformation: "Информация о продукте",
         labReports: "Лаб-отчеты",
         aboutUs: "О нас",
         contact: "Контакты",
@@ -62,6 +61,7 @@ export function Header() {
     : {
         home: "Home",
         products: "Products",
+        productInformation: "Product Information",
         labReports: "Lab Reports",
         aboutUs: "About Us",
         contact: "Contact",
@@ -106,7 +106,6 @@ export function Header() {
               {t[item.key as keyof typeof t]}
             </Link>
           ))}
-          <ProductInformationNavDesktop />
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
@@ -202,7 +201,6 @@ export function Header() {
                     </Link>
                   )
                 })}
-                <ProductInformationNavMobile onNavigate={() => setIsOpen(false)} />
               </nav>
 
               <div className="mt-auto border-t border-gray-100 px-5 py-4">
