@@ -743,6 +743,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["p21-10mg", "nad-plus-10mg", "ss-31-10mg"],
   },
+  "igf-1-lr3-1mg": {
+    id: "igf-1-lr3-1mg",
+    name: "IGF-1 LR3",
+    dosage: "1 mg",
+    // USD list price. AZN display uses the shared estimate (117.64 × 1.7 → ≈200 AZN).
+    price: 117.64,
+    image: "/igf-1-lr3.jpg",
+    shortDescription:
+      "IGF-1 LR3 is a long-acting insulin-like growth factor-1 analog studied in laboratory models of IGF receptor signaling, cell growth pathways, and anabolic research workflows. For laboratory research use only.",
+    benefits: ["IGF Receptor Research", "Cell Growth Pathway Models", "Anabolic Signaling Research"],
+    // Label shows 99%; no separate batch COA attached in-repo.
+    purity: "99%",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only.",
+    },
+    detailedBenefits: [
+      {
+        title: "IGF Receptor Signaling",
+        description:
+          "Laboratory studies examine how IGF-1 LR3 interacts with insulin-like growth factor receptor pathways in experimental systems.",
+      },
+      {
+        title: "Cell Growth Pathway Models",
+        description:
+          "Research explores cell proliferation and growth-related signaling readouts under controlled laboratory conditions.",
+      },
+      {
+        title: "Anabolic Signaling Research",
+        description:
+          "Experimental workflows use IGF-1 analogs to study protein-synthesis–linked pathway activity in research models.",
+      },
+    ],
+    relatedProducts: ["hgh-191aa-24iu", "cjc-1295-ipamorelin", "tesamorelin-10mg"],
+  },
   "klow-80mg": {
     id: "klow-80mg",
     name: "KLOW",
