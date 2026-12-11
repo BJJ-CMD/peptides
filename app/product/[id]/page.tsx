@@ -21,6 +21,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "p21-10mg",
   "cjc-1295-ipamorelin",
   "kpv",
+  "testagen-20mg",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -56,6 +57,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
   kpv: {
     title: "KPV | Pure Amino Peptides",
     description: "KPV research peptide information for laboratory use only. α-MSH C-terminal tripeptide.",
+  },
+  "testagen-20mg": {
+    title: "Testagen 20 mg | Pure Amino Peptides",
+    description:
+      "Testagen 20 mg research peptide information for laboratory use only. Khavinson bioregulator peptide.",
   },
 }
 

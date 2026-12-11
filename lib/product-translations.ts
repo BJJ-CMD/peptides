@@ -9,6 +9,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "p21-10mg": "P21",
   "cjc-1295-ipamorelin": "CJC-1295 + Ипаморелин",
   kpv: "KPV",
+  "testagen-20mg": "Тестаген (Testagen)",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -19,6 +20,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "p21-10mg": "10 мг",
   "cjc-1295-ipamorelin": "5 мг + 5 мг",
   kpv: "",
+  "testagen-20mg": "20 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -46,6 +48,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "Исследовательская смесь CJC-1295 (длительно действующий аналог GHRH) и ипаморелина (селективный секретагог гормона роста). Каждый компонент изучали отдельно в контексте сигнализации оси GH; контролируемых исследований самой комбинации мало. Только для лабораторных исследований.",
   kpv:
     "KPV — C-концевой трипептид α-меланоцитстимулирующего гормона (Lys-Pro-Val). В лабораторных работах изучают его связь с воспалительной сигнализацией в эпителиальных и иммунных клеточных моделях, включая пути, связанные с активностью NF-κB и ответом хемокинов.",
+  "testagen-20mg":
+    "Тестаген — короткий исследовательский пептид из серии биорегуляторов Хавинсона. В экспериментальных моделях его изучают в контексте сигнализации тканей мужской репродуктивной системы, регуляции клеток семенников и андрогенных путей. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -123,6 +127,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон KPV, Pure Amino Peptides, только для лабораторных исследований"
       : "KPV research peptide vial, Pure Amino Peptides, for laboratory use only"
+  }
+  if (product.id === "testagen-20mg") {
+    return locale === "ru"
+      ? "Флакон Тестаген (Testagen) 20 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "Testagen 20 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -258,6 +267,25 @@ export function getLocalizedDetailedBenefits(
         title: "Ответы хемокинов",
         description:
           "В экспериментальных работах оценивают влияние на показатели хемокинов и цитокинов в стимулированных эпителиальных клеточных анализах.",
+      },
+    ]
+  }
+  if (product.id === "testagen-20mg") {
+    return [
+      {
+        title: "Модели репродуктивных тканей",
+        description:
+          "В доклинических работах Тестаген изучают в экспериментальных системах сигнализации и регуляции клеток семенников.",
+      },
+      {
+        title: "Эндокринные показатели",
+        description:
+          "В лабораторных моделях исследуют связь этого пептидного комплекса с маркерами андрогенной сигнализации.",
+      },
+      {
+        title: "Исследования биорегуляторных пептидов",
+        description:
+          "Тестаген относят к классу коротких пептидов, изучаемых в экспериментальной биологии как тканеспецифические регуляторные сигналы.",
       },
     ]
   }

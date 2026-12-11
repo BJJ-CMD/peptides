@@ -70,6 +70,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Исследования воспалительной сигнализации",
     "Эпителиальные клеточные модели",
   ],
+  "testagen-20mg": [
+    "Исследования биорегуляторов",
+    "Модели репродуктивных тканей",
+    "Эндокринная сигнализация",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {
