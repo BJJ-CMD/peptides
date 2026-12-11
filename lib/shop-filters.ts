@@ -44,6 +44,7 @@ const SHOP_CATEGORY_BY_PRODUCT_ID: Record<string, ShopFilterId[]> = {
 
   // Skin / cosmetic research
   "glow-10mg": ["anti-aging", "general-health"],
+  "klow-80mg": ["anti-aging", "general-health", "performance"],
   "ghk-cu-10mg": ["anti-aging", "general-health", "performance"],
 
   // Immune / neuropeptide / cognitive

@@ -10,6 +10,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
   "cjc-1295-ipamorelin": "CJC-1295 + Ипаморелин",
   kpv: "KPV",
   "testagen-20mg": "Тестаген (Testagen)",
+  "klow-80mg": "KLOW",
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
@@ -21,6 +22,7 @@ const RU_PRODUCT_DOSAGES: Record<string, string> = {
   "cjc-1295-ipamorelin": "5 мг + 5 мг",
   kpv: "",
   "testagen-20mg": "20 мг",
+  "klow-80mg": "80 мг",
 }
 
 const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
@@ -50,6 +52,8 @@ const RU_SHORT_DESCRIPTIONS: Record<string, string> = {
     "KPV — C-концевой трипептид α-меланоцитстимулирующего гормона (Lys-Pro-Val). В лабораторных работах изучают его связь с воспалительной сигнализацией в эпителиальных и иммунных клеточных моделях, включая пути, связанные с активностью NF-κB и ответом хемокинов.",
   "testagen-20mg":
     "Тестаген — короткий исследовательский пептид из серии биорегуляторов Хавинсона. В экспериментальных моделях его изучают в контексте сигнализации тканей мужской репродуктивной системы, регуляции клеток семенников и андрогенных путей. Только для лабораторных исследований.",
+  "klow-80mg":
+    "KLOW — многокомпонентная исследовательская смесь: BPC-157 (10 мг), TB-500 (10 мг), GHK-Cu (50 мг) и KPV (10 мг). В лабораторных протоколах эти компоненты изучают совместно в контексте сигнализации восстановления тканей, медных пептидных путей кожи и воспалительных ответов. Только для лабораторных исследований.",
   "glow-10mg":
     "Многокомпонентный пептидный комплекс, изучаемый для поддержки качества кожи, клеточного обновления и косметических протоколов. Сочетает GHK-Cu, BPC-157 и TB-500 для исследований, связанных с коллагеном, восстановлением тканей и внешним видом кожи.",
   "epithalon-10mg":
@@ -132,6 +136,11 @@ export function getProductImageAlt(product: Pick<Product, "id" | "name" | "dosag
     return locale === "ru"
       ? "Флакон Тестаген (Testagen) 20 мг, Pure Amino Peptides, только для лабораторных исследований"
       : "Testagen 20 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
+  }
+  if (product.id === "klow-80mg") {
+    return locale === "ru"
+      ? "Флакон KLOW 80 мг, Pure Amino Peptides, только для лабораторных исследований"
+      : "KLOW 80 mg research peptide vial, Pure Amino Peptides, for laboratory research use only"
   }
   const name = getLocalizedPeptideName(product, locale)
   const dosage = getLocalizedPeptideDosage(product, locale)
@@ -286,6 +295,25 @@ export function getLocalizedDetailedBenefits(
         title: "Исследования биорегуляторных пептидов",
         description:
           "Тестаген относят к классу коротких пептидов, изучаемых в экспериментальной биологии как тканеспецифические регуляторные сигналы.",
+      },
+    ]
+  }
+  if (product.id === "klow-80mg") {
+    return [
+      {
+        title: "Сигнализация восстановления тканей",
+        description:
+          "BPC-157 и TB-500 изучали по отдельности в экспериментальных моделях восстановления мягких тканей и клеточной миграции.",
+      },
+      {
+        title: "Медные пептидные пути кожи",
+        description:
+          "GHK-Cu исследуют в лабораторных работах по коллаген-связанной сигнализации и косметическим моделям кожи.",
+      },
+      {
+        title: "Модели воспалительного ответа",
+        description:
+          "KPV изучали в эпителиальных и иммунных клеточных системах для оценки хемокинов и воспалительной сигнализации.",
       },
     ]
   }

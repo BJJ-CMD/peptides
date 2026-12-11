@@ -75,6 +75,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Модели репродуктивных тканей",
     "Эндокринная сигнализация",
   ],
+  "klow-80mg": [
+    "Многокомпонентная смесь",
+    "Исследования восстановления тканей",
+    "Исследования кожных путей",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {

@@ -22,6 +22,7 @@ const PREVIEW_CATALOG_PRODUCT_IDS = new Set([
   "cjc-1295-ipamorelin",
   "kpv",
   "testagen-20mg",
+  "klow-80mg",
 ])
 
 const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string }> = {
@@ -62,6 +63,11 @@ const PREVIEW_PRODUCT_META: Record<string, { title: string; description: string 
     title: "Testagen 20 mg | Pure Amino Peptides",
     description:
       "Testagen 20 mg research peptide information for laboratory use only. Khavinson bioregulator peptide.",
+  },
+  "klow-80mg": {
+    title: "KLOW 80 mg | Pure Amino Peptides",
+    description:
+      "KLOW 80 mg research peptide blend information for laboratory use only. BPC-157, TB-500, GHK-Cu, and KPV.",
   },
 }
 

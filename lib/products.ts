@@ -579,6 +579,47 @@ const productCatalog: Record<string, Product> = {
     ],
     relatedProducts: ["epithalon-10mg", "thymosin-alpha-10mg", "cjc-1295-ipamorelin"],
   },
+  "klow-80mg": {
+    id: "klow-80mg",
+    name: "KLOW",
+    dosage: "80 mg",
+    // USD list price. AZN display uses the shared estimate (205.88 × 1.7 → ≈350 AZN).
+    price: 205.88,
+    image: "/klow.jpg",
+    shortDescription:
+      "KLOW is a multi-peptide research blend combining BPC-157 (10 mg), TB-500 (10 mg), GHK-Cu (50 mg), and KPV (10 mg). Laboratory protocols study these components together for tissue-repair signaling, copper-peptide skin pathways, and inflammatory-response research. For laboratory research use only.",
+    benefits: ["Multi-Peptide Blend", "Tissue Repair Research", "Skin Pathway Research"],
+    // Label does not state a purity percentage — do not claim one here.
+    purity: "Documentation on request",
+    category: "longevity",
+    protocol: {
+      dosage: "As defined by the laboratory research protocol",
+      frequency: "Per controlled research workflow",
+      intendedUse: "For laboratory research use only.",
+    },
+    safety: {
+      avoid: ["Use outside controlled laboratory research settings", "Human or veterinary administration"],
+      notes: "For laboratory use only. Component studies do not establish effects of the combination.",
+    },
+    detailedBenefits: [
+      {
+        title: "Tissue Repair Signaling",
+        description:
+          "BPC-157 and TB-500 have been studied separately in experimental models of soft-tissue and cellular migration research.",
+      },
+      {
+        title: "Copper-Peptide Skin Pathways",
+        description:
+          "GHK-Cu is examined in laboratory work on collagen-related signaling and cosmetic skin research models.",
+      },
+      {
+        title: "Inflammatory Response Models",
+        description:
+          "KPV has been studied in epithelial and immune cell systems used to assess chemokine and inflammatory signaling readouts.",
+      },
+    ],
+    relatedProducts: ["glow-10mg", "kpv", "ghk-cu-10mg"],
+  },
   "glow-10mg": {
     id: "glow-10mg",
     name: "GLOW",
