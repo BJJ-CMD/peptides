@@ -13,11 +13,30 @@ import {
 import { X } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { getProductBookletLabels, type ResolvedProductBooklet } from "@/lib/product-booklets"
+import {
+  trackBookletOpen,
+  type AnalyticsSource,
+} from "@/lib/site-analytics"
 import { cn } from "@/lib/utils"
 
+type OpenBookletOptions = {
+  source: AnalyticsSource
+}
+
 type BookletViewerContextValue = {
-  openBooklet: (booklet: ResolvedProductBooklet, trigger?: HTMLElement | null) => void
+  openBooklet: (
+    booklet: ResolvedProductBooklet,
+    trigger?: HTMLElement | null,
+    options?: OpenBookletOptions,
+  ) => void
   closeBooklet: () => void
+}
+
+type ActiveBooklet = {
+  booklet: ResolvedProductBooklet
+  source: AnalyticsSource
+  /** Unique per successful open so Strict Mode / remounts do not double-count. */
+  openId: string
 }
 
 const BookletViewerContext = createContext<BookletViewerContextValue | null>(null)
@@ -32,27 +51,49 @@ export function BookletViewerProvider({ children }: { children: ReactNode }) {
   const { locale } = useLanguage()
   const labels = getProductBookletLabels(locale)
   const titleId = useId()
-  const [booklet, setBooklet] = useState<ResolvedProductBooklet | null>(null)
+  const [active, setActive] = useState<ActiveBooklet | null>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
   const scrollYRef = useRef(0)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const trackedOpenKeyRef = useRef<string | null>(null)
 
   const closeBooklet = useCallback(() => {
-    setBooklet(null)
+    setActive(null)
   }, [])
 
-  const openBooklet = useCallback((next: ResolvedProductBooklet, trigger?: HTMLElement | null) => {
-    triggerRef.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
-    scrollYRef.current = window.scrollY
-    setBooklet(next)
-  }, [])
+  const openBooklet = useCallback(
+    (next: ResolvedProductBooklet, trigger?: HTMLElement | null, options?: OpenBookletOptions) => {
+      triggerRef.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
+      scrollYRef.current = window.scrollY
+      setActive({
+        booklet: next,
+        source: options?.source ?? "product_information",
+        openId: `${next.productId}:${next.locale}:${options?.source ?? "product_information"}:${Date.now()}`,
+      })
+    },
+    [],
+  )
 
   useEffect(() => {
-    if (!booklet) return
+    if (!active) {
+      trackedOpenKeyRef.current = null
+      return
+    }
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     closeButtonRef.current?.focus()
+
+    // Fire once when the viewer successfully displays this booklet instance.
+    if (trackedOpenKeyRef.current !== active.openId) {
+      trackedOpenKeyRef.current = active.openId
+      trackBookletOpen({
+        productId: active.booklet.productId,
+        productName: active.booklet.label,
+        language: active.booklet.locale,
+        source: active.source,
+      })
+    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -71,7 +112,9 @@ export function BookletViewerProvider({ children }: { children: ReactNode }) {
         trigger.focus()
       }
     }
-  }, [booklet, closeBooklet])
+  }, [active, closeBooklet])
+
+  const booklet = active?.booklet ?? null
 
   return (
     <BookletViewerContext.Provider value={{ openBooklet, closeBooklet }}>

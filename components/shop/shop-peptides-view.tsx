@@ -13,6 +13,7 @@ import { ProductImagePlaceholder, productHasCatalogImage } from "@/components/pr
 import { DisplayPrice } from "@/components/display-currency"
 import { ProductBookletAction } from "@/components/product-booklet-action"
 import { getBookletForProduct } from "@/lib/product-booklets"
+import { trackProductClick } from "@/lib/site-analytics"
 import { productMatchesSearchQuery, suggestPeptidesForQuery } from "@/lib/peptide-search"
 import {
   getLocalizedPeptideDosage,
@@ -407,6 +408,14 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
   const dosage = getLocalizedPeptideDosage(product, locale)
   const imageAlt = getProductImageAlt(product, locale)
   const t = locale === "ru" ? { researchOnly: "Только для исследований", view: "Открыть" } : { researchOnly: "Research only", view: "View" }
+  const onProductClick = () => {
+    trackProductClick({
+      productId: product.id,
+      productName: name,
+      language: locale,
+      source: "shop",
+    })
+  }
   return (
     <article
       className={cn(
@@ -415,7 +424,7 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
       )}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-secondary/40 to-secondary/20">
-        <Link href={`/product/${product.id}`} className="absolute inset-0 block">
+        <Link href={`/product/${product.id}`} onClick={onProductClick} className="absolute inset-0 block">
           {productHasCatalogImage(product.image) ? (
             <Image
               src={product.image}
@@ -437,11 +446,11 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-3.5">
         {getBookletForProduct(product.id, locale) ? (
           <div>
-            <ProductBookletAction productId={product.id} size="sm" />
+            <ProductBookletAction productId={product.id} source="shop" size="sm" />
           </div>
         ) : null}
         <h2 className="line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-tight text-slate-900 sm:min-h-0 sm:text-sm">
-          <Link href={`/product/${product.id}`} className="hover:text-[#14B8A6]">
+          <Link href={`/product/${product.id}`} onClick={onProductClick} className="hover:text-[#14B8A6]">
             {name}
           </Link>
         </h2>
@@ -454,7 +463,9 @@ function ShopProductCard({ product, locale }: { product: ShopPeptideListing; loc
           size="sm"
           className="mt-auto h-9 w-full rounded-lg bg-[#14B8A6] text-sm font-medium text-white shadow-none transition-colors hover:bg-[#0f9f91]"
         >
-          <Link href={`/product/${product.id}`}>{t.view}</Link>
+          <Link href={`/product/${product.id}`} onClick={onProductClick}>
+            {t.view}
+          </Link>
         </Button>
       </div>
     </article>

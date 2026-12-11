@@ -4,10 +4,12 @@ import { BookOpen } from "lucide-react"
 import { useBookletViewer } from "@/components/booklet-viewer"
 import { useLanguage } from "@/components/language-provider"
 import { getBookletForProduct, getProductBookletLabels } from "@/lib/product-booklets"
+import type { AnalyticsSource } from "@/lib/site-analytics"
 import { cn } from "@/lib/utils"
 
 type Props = {
   productId: string
+  source: AnalyticsSource
   className?: string
   size?: "sm" | "md"
   /**
@@ -19,9 +21,11 @@ type Props = {
 
 /**
  * Teal CTA matching primary buttons. Soft pulse draws attention while visible.
+ * Hover alone does not fire analytics — only a successful open in the viewer does.
  */
 export function ProductBookletAction({
   productId,
+  source,
   className,
   size = "md",
   reveal = "group",
@@ -39,7 +43,7 @@ export function ProductBookletAction({
       onClick={(event) => {
         event.preventDefault()
         event.stopPropagation()
-        openBooklet(booklet, event.currentTarget)
+        openBooklet(booklet, event.currentTarget, { source })
       }}
       className={cn(
         "booklet-cta-pulse inline-flex items-center gap-1.5 rounded-full bg-[#14B8A6] font-semibold text-white shadow-md",

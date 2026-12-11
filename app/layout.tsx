@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers"
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { BookletViewerProvider } from '@/components/booklet-viewer'
+import { GoogleAnalytics } from '@/components/google-analytics'
 import { CartRequestProvider } from '@/components/cart-request-provider'
 import { ConsentGate } from '@/components/consent-gate'
 import { Header } from '@/components/header'
@@ -91,6 +92,7 @@ export default async function RootLayout({
             </CartRequestProvider>
           </ConsentGate>
         </LanguageProvider>
+        <GoogleAnalytics />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
