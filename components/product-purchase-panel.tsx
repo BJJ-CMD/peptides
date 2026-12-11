@@ -85,6 +85,11 @@ const RU_BENEFITS: Record<string, string[]> = {
     "Модели пути GnRH",
     "Репродуктивная эндокринная сигнализация",
   ],
+  "hgh-191aa-24iu": [
+    "Исследования рецепторов GH",
+    "Модели пути IGF-1",
+    "Эндокринная сигнализация",
+  ],
 }
 
 function localizeAmountLabel(label: string, locale: "en" | "ru"): string {
