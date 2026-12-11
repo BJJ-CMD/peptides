@@ -499,10 +499,9 @@ const productCatalog: Record<string, Product> = {
   kpv: {
     id: "kpv",
     name: "KPV",
-    // Vial label does not state a milligram amount.
-    dosage: "",
-    // Price pending — DisplayPrice shows "Price on request" when unset.
-    price: 0,
+    dosage: "10 mg",
+    // USD list price. AZN display uses the shared estimate (88 × 1.7 → ≈150 AZN).
+    price: 88,
     image: "/kpv.jpg",
     shortDescription:
       "KPV is the C-terminal tripeptide of α-melanocyte-stimulating hormone (Lys-Pro-Val). Laboratory studies have examined how this fragment relates to inflammatory signaling in epithelial and immune cell models, including pathways linked to NF-κB activity and chemokine responses.",
