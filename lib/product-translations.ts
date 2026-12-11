@@ -20,6 +20,7 @@ const RU_PRODUCT_NAMES: Record<string, string> = {
 }
 
 const RU_PRODUCT_DOSAGES: Record<string, string> = {
+  "retatrutide-20mg": "20 / 30 / 40 / 50 / 60 мг",
   "humanin-10mg": "10 мг",
   "vip-10mg": "10 мг",
   tirzepatide: "40 / 50 / 60 мг",

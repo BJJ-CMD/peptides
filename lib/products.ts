@@ -60,8 +60,9 @@ const productCatalog: Record<string, Product> = {
   "retatrutide-20mg": {
     id: "retatrutide-20mg",
     name: "Retatrutide",
-    dosage: "20 mg",
-    price: 210.99,
+    dosage: "20 / 30 / 40 / 50 / 60 mg",
+    // Default / catalog card price (20 mg). Variant AZN targets: 20→350, 30→400, 40→450, 50→500, 60→550.
+    price: 205.88,
     image: "/retatrutide.png",
     shortDescription:
       "A triple-agonist peptide targeting GLP-1, GIP, and glucagon receptors for comprehensive metabolic support. It is studied for its potential to improve appetite regulation, increase energy expenditure, and support healthy blood glucose control.",
