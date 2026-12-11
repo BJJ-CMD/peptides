@@ -125,3 +125,25 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes booklet-cta-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.28);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 6px 18px rgba(20, 184, 166, 0.45);
+  }
+}
+
+.booklet-cta-pulse {
+  animation: booklet-cta-pulse 1.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booklet-cta-pulse {
+    animation: none;
+  }
+}

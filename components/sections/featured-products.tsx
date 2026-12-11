@@ -93,6 +93,13 @@ export function FeaturedProductsSection() {
                 </div>
 
                 <div className="flex min-h-0 flex-1 flex-col">
+                  {/* Open booklet sits above the image — hover to show, idle to hide */}
+                  {hasBooklet ? (
+                    <div className="pointer-events-none relative z-[26] flex justify-start px-3 pb-0 pt-3 opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 max-md:pointer-events-auto max-md:opacity-100">
+                      <ProductBookletAction productId={product.id} reveal="always" />
+                    </div>
+                  ) : null}
+
                   <div className="relative flex h-[390px] items-center justify-center bg-secondary/50 p-6 sm:h-48 sm:p-4 lg:h-56 lg:p-6 xl:h-60">
                     <Link
                       href={`/product/${product.id}`}
@@ -128,20 +135,6 @@ export function FeaturedProductsSection() {
                         </div>
                       </div>
                     </div>
-
-                    {/* RIGHT side: Open booklet — reveal on card hover when booklet exists */}
-                    {hasBooklet ? (
-                      <div className="pointer-events-none absolute right-3 top-1/2 z-30 hidden -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-x-0 group-focus-within:opacity-100 lg:block">
-                        <ProductBookletAction productId={product.id} reveal="always" />
-                      </div>
-                    ) : null}
-
-                    {/* Touch: booklet always available when present */}
-                    {hasBooklet ? (
-                      <div className="absolute bottom-3 right-3 z-30 lg:hidden">
-                        <ProductBookletAction productId={product.id} reveal="always" size="sm" />
-                      </div>
-                    ) : null}
                   </div>
 
                   <Link
