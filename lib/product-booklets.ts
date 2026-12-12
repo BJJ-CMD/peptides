@@ -4,13 +4,14 @@ import type { Locale } from "@/lib/locale"
  * Product booklet assets by language.
  *
  * To add a future booklet:
- * 1. Place the file in `public/booklets/` (e.g. `retatrutide-en.jpg`, `retatrutide-ru.jpg`)
+ * 1. Place EN/RU files in `public/booklets/` (e.g. `retatrutide-en.png`, `retatrutide-ru.png`)
  * 2. Add or extend an entry below with `productId` matching `lib/products.ts`
  * 3. Set a clear `downloadFilename` per language
  *
- * Nav downloads and card “Open booklet” both use this map. If a language
- * asset is missing, that product is hidden from Product Information and
- * card actions for that language.
+ * Card “Open booklet” and the Product Information page both use this map via
+ * `getBookletForProduct` / `listBookletsForLocale`. The active website language
+ * selects which poster opens. If a language asset is missing, that product is
+ * hidden from Product Information and card actions for that language.
  */
 export type ProductBookletAsset = {
   /** Public URL under /booklets/… */
@@ -28,35 +29,54 @@ export type ProductBookletEntry = {
   assets: Partial<Record<Locale, ProductBookletAsset>>
 }
 
-export const PRODUCT_BOOKLETS: ProductBookletEntry[] = [
-  {
-    productId: "mots-c-10mg",
-    label: "MOTS-c",
+function bilingualBooklet(
+  productId: string,
+  label: string,
+  fileStem: string,
+  downloadStem: string,
+): ProductBookletEntry {
+  return {
+    productId,
+    label,
     assets: {
       en: {
-        src: "/booklets/mots-c-en.jpg",
-        downloadFilename: "MOTS-c-Product-Information-EN.jpg",
-        alt: "MOTS-c product information booklet",
+        src: `/booklets/${fileStem}-en.png`,
+        downloadFilename: `${downloadStem}-Product-Information-EN.png`,
+        alt: `${label} product information booklet`,
       },
       ru: {
-        src: "/booklets/mots-c-ru.jpg",
-        downloadFilename: "MOTS-c-Product-Information-RU.jpg",
-        alt: "Буклет с информацией о продукте MOTS-c",
+        src: `/booklets/${fileStem}-ru.png`,
+        downloadFilename: `${downloadStem}-Product-Information-RU.png`,
+        alt: `Буклет с информацией о продукте ${label}`,
       },
     },
-  },
-  {
-    productId: "thymosin-alpha-10mg",
-    label: "Thymosin-Alpha",
-    assets: {
-      // Russian booklet only for now — EN action stays hidden until an EN asset is added.
-      ru: {
-        src: "/booklets/thymosin-alpha-ru.jpg",
-        downloadFilename: "Thymosin-Alpha-Product-Information-RU.jpg",
-        alt: "Буклет с информацией о продукте Thymosin-Alpha",
-      },
-    },
-  },
+  }
+}
+
+export const PRODUCT_BOOKLETS: ProductBookletEntry[] = [
+  bilingualBooklet("retatrutide-20mg", "Retatrutide", "retatrutide", "Retatrutide"),
+  bilingualBooklet("mots-c-10mg", "MOTS-c", "mots-c", "MOTS-c"),
+  bilingualBooklet("wolverine-10mg", "Wolverine", "wolverine", "Wolverine"),
+  bilingualBooklet("cjc-1295-ipamorelin", "CJC-1295 + Ipamorelin", "cjc-1295-ipamorelin", "CJC-1295-Ipamorelin"),
+  bilingualBooklet("humanin-10mg", "Humanin", "humanin", "Humanin"),
+  bilingualBooklet("vip-10mg", "VIP", "vip", "VIP"),
+  bilingualBooklet("hgh-frag-176-191-5mg", "HGH FRAG 176-191", "hgh-frag-176-191", "HGH-FRAG-176-191"),
+  bilingualBooklet("p21-10mg", "P21", "p21", "P21"),
+  bilingualBooklet("kpv", "KPV", "kpv", "KPV"),
+  bilingualBooklet("testagen-20mg", "Testagen", "testagen", "Testagen"),
+  bilingualBooklet("kisspeptin-10mg", "Kisspeptin", "kisspeptin", "Kisspeptin"),
+  bilingualBooklet("hgh-191aa-24iu", "HGH 191AA", "hgh-191aa", "HGH-191AA"),
+  bilingualBooklet("pt-141-10mg", "PT-141", "pt-141", "PT-141"),
+  bilingualBooklet("dihexa-10mg", "Dihexa", "dihexa", "Dihexa"),
+  bilingualBooklet("igf-1-lr3-1mg", "IGF-1 LR3", "igf-1-lr3", "IGF-1-LR3"),
+  bilingualBooklet("follistatin-1mg", "Follistatin", "follistatin", "Follistatin"),
+  bilingualBooklet("klow-80mg", "KLOW", "klow", "KLOW"),
+  bilingualBooklet("glow-10mg", "GLOW", "glow", "GLOW"),
+  bilingualBooklet("epithalon-10mg", "Epithalon", "epithalon", "Epithalon"),
+  bilingualBooklet("ss-31-10mg", "SS-31", "ss-31", "SS-31"),
+  bilingualBooklet("thymosin-alpha-10mg", "Thymosin-Alpha", "thymosin-alpha", "Thymosin-Alpha"),
+  bilingualBooklet("nad-plus-10mg", "NAD+", "nad-plus", "NAD-plus"),
+  bilingualBooklet("ghk-cu-10mg", "GHK-CU", "ghk-cu", "GHK-Cu"),
 ]
 
 export type ResolvedProductBooklet = {
